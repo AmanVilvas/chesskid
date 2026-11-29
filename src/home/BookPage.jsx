@@ -1,8 +1,9 @@
 import { useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, CheckCheck, Copy, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
+import { Check, CheckCheck, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { CHAT, EASE, Faq, PHONE, Reveal, SitePage } from './site';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { PLANS } from './data';
 
 const AGES = ['4 years', '5 years', '6 years', 'Other'];
@@ -172,7 +173,7 @@ export default function BookPage() {
 
           <div className="pg-talk">
             <small>Prefer to talk first?</small>
-            <a href={CHAT} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Chat with us on WhatsApp</a>
+            <a href={CHAT} target="_blank" rel="noreferrer"><WhatsAppIcon size={16} /> Chat with us on WhatsApp</a>
             <a href={`tel:+${PHONE}`}><Phone size={16} /> +91 74484 08684</a>
             <a href="mailto:rathishravi98@gmail.com"><Mail size={16} /> rathishravi98@gmail.com</a>
             <span><MapPin size={16} /> 110b Bungalow Medu, Mettupalayam, Coimbatore District, Tamil Nadu 641301, India</span>

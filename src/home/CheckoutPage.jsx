@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
-import { ArrowRight, Check, CreditCard, Info, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Check, CreditCard, Info, Sparkles } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
 import { apiRequest } from '../data/apiClient';
-import { COLOURS, FAVS, PARTS, inr, listPrice, priceFor } from './data';
+import { COLOURS, FAVS, PARTS, foundingApplies, inr, listPrice, priceFor } from './data';
 import { Faq, Reveal, SitePage, wa } from './site';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import './homecourse.css';
 import './preview.css';
 
@@ -67,7 +68,9 @@ export default function CheckoutPage() {
   const setVersion = (value) => { const next = new URLSearchParams(params); next.set('version', value ? 'personalised' : 'standard'); setParams(next, { replace: true }); };
   const toggle = (id) => { if (owned.has(id)) return; setSelection(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id].sort()); };
 
-  const total = priceFor(selected, personalised);
+  const offer = params.get('offer');
+  const founding = foundingApplies(selected, personalised, offer);
+  const total = priceFor(selected, personalised, offer);
   const list = listPrice(selected, personalised);
   const saving = list - total;
   const from = `${location.pathname}${location.search}`;
@@ -77,7 +80,7 @@ export default function CheckoutPage() {
     setPaying(true);
     try {
       // A short pause so the demo feels like a real payment.
-      const [{ purchase }] = await Promise.all([apiRequest('/api/payments/demo-pay', { method: 'POST', body: { parts: selected, personalised } }), sleep(1500)]);
+      const [{ purchase }] = await Promise.all([apiRequest('/api/payments/demo-pay', { method: 'POST', body: { parts: selected, personalised, offer } }), sleep(1500)]);
       setReceipt(purchase);
       refresh();
     } catch (payError) {
@@ -109,6 +112,7 @@ export default function CheckoutPage() {
                 <dt>Reference</dt><dd>{receipt.id}</dd>
                 <dt>Unlocked</dt><dd>{receipt.parts.length === 3 ? 'All 30 units (Parts 1–3)' : receipt.parts.map((id) => `Part ${id} (units ${PARTS[id - 1].units[0]}–${PARTS[id - 1].units[1]})`).join(', ')}</dd>
                 <dt>Version</dt><dd>{receipt.personalised ? 'Personalised' : 'Standard'}</dd>
+                {receipt.offer === 'founding' && <><dt>Offer</dt><dd>Founding Families</dd></>}
                 <dt>Amount</dt><dd>{inr(receipt.amount)}</dd>
                 <dt>Date</dt><dd>{new Date(receipt.at).toLocaleString()}</dd>
               </dl>
@@ -146,6 +150,7 @@ export default function CheckoutPage() {
                   })}
                 </div>
                 <p style={{ marginTop: 12, color: 'var(--ink-2)', fontSize: 14 }}>New to chess? Start with Part 1. Choosing all three parts uses the bundle price.</p>
+                {offer === 'founding' && !founding && !allOwned && <p style={{ marginTop: 8, color: 'var(--ink-2)', fontSize: 14 }}>The Founding Families price applies to Part 1 on its own, in the Standard version.</p>}
               </div>
             </div>
 
@@ -159,7 +164,7 @@ export default function CheckoutPage() {
                 <>
                   <ul className="co-lines">
                     {selected.map((id) => <li key={id}><span>Part {id} · units {PARTS[id - 1].units[0]}–{PARTS[id - 1].units[1]}</span><span>{inr(PARTS[id - 1][personalised ? 'per' : 'std'])}</span></li>)}
-                    {saving > 0 && <li className="is-save"><span>Bundle saving</span><span>−{inr(saving)}</span></li>}
+                    {saving > 0 && <li className="is-save"><span>{founding ? 'Founding Families saving' : 'Bundle saving'}</span><span>−{inr(saving)}</span></li>}
                     <li><span>Version</span><span>{personalised ? 'Personalised' : 'Standard'}</span></li>
                   </ul>
                   <div className="co-total"><span>Total</span><b>{inr(total)}</b></div>
@@ -192,7 +197,7 @@ export default function CheckoutPage() {
               ['Can I try before I buy?', 'Yes. The course preview has two full units to try, with no account or payment needed.'],
               ['Can I ask a person first?', 'Of course. Message us on WhatsApp and we will help you choose where to begin.'],
             ]} />
-            <p style={{ marginTop: 16 }}><Link className="ah-link" to="/courses/beginner-chess/preview">Open the course preview <ArrowRight size={14} /></Link> · <a className="ah-link" href={wa('Hi! I have a question about the Home Course.')} target="_blank" rel="noreferrer"><MessageCircle size={14} /> Message us</a></p>
+            <p style={{ marginTop: 16 }}><Link className="ah-link" to="/courses/beginner-chess/preview">Open the course preview <ArrowRight size={14} /></Link> · <a className="ah-link" href={wa('Hi! I have a question about the Home Course.')} target="_blank" rel="noreferrer"><WhatsAppIcon size={16} /> Message us</a></p>
           </div>
         )}
       </div>

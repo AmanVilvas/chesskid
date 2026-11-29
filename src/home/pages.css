@@ -396,7 +396,9 @@
 
 /* comfortable touch targets */
 .ah-btn-sm { min-height: 44px; }
-.pg-burger { width: 44px; height: 44px; }
+.pg-burger { flex: none; width: 44px; height: 44px; }
+.ah-nav-end .ah-signin { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; }
+@media (max-width: 560px) { .ah-nav-end .ah-signin { display: none; } }
 .pg-country button { min-height: 44px; }
 @media (max-width: 560px) { .ah-nav .ah-btn-sm { min-height: 44px; } .ah-nav-end { gap: 8px; } }
 

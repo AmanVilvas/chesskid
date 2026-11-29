@@ -11,7 +11,7 @@ import '../kids/kids.css';
 import { CartoonLesson } from './CartoonLesson';
 import { PuzzleSheet } from './PuzzleSheet';
 import { BUNDLE, CHECKOUT_MODE, PARENT_VIDEOS, PARTS, PREVIEW_UNITS, UNITS, checkoutPath, inr } from './data';
-import { EASE, HOME_COURSE, Reveal, Scribble, SitePage, VideoFacade, wa } from './site';
+import { BEGINNER_CHESS, EASE, Reveal, Scribble, SitePage, VideoFacade, wa } from './site';
 import './homecourse.css';
 import './preview.css';
 
@@ -98,7 +98,7 @@ export default function PreviewPage() {
           <Reveal delay={0.1}><p className="ah-lead">Watch Rathish, meet the Chess Crew, play the puzzles and print the worksheets. <Scribble>No account and no payment needed.</Scribble></p></Reveal>
           <Reveal delay={0.14} className="ah-actions">
             <a className="ah-btn ah-btn-dark" href="#shelf">Start with Unit 1 <ArrowRight size={16} /></a>
-            <Link className="ah-btn ah-btn-line" to={HOME_COURSE}>See the full course</Link>
+            <Link className="ah-btn ah-btn-line" to={BEGINNER_CHESS}>See the full course</Link>
           </Reveal>
         </div>
         <Reveal delay={0.1} className="pv-hero-art" aria-hidden="true">

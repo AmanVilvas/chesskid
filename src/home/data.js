@@ -77,8 +77,19 @@ export const PHONE = '917448408684';
 export const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 export const HELP = wa('Hi! I need help with my parent login for The Thinking Academy.');
 
+/**
+ * Founding Families offer: Part 1, Standard version, offered from the Magical Chess Forest page.
+ * `seatsLeft` and `endsOn` ('YYYY-MM-DD') stay null until the academy has real figures; the page
+ * only shows a count or a countdown when they are filled in. Set `active: false` to close the offer.
+ */
+export const FOUNDING = { active: true, id: 'founding', price: 499, seats: 50, seatsLeft: null, endsOn: null };
+export const foundingDaysLeft = (now = Date.now()) => (FOUNDING.endsOn ? Math.max(0, Math.ceil((new Date(`${FOUNDING.endsOn}T23:59:59`).getTime() - now) / 86400000)) : null);
+export const foundingOpen = () => FOUNDING.active && FOUNDING.seatsLeft !== 0 && foundingDaysLeft() !== 0;
+export const foundingApplies = (partIds, personalised, offer) => offer === FOUNDING.id && foundingOpen() && !personalised && partIds.length === 1 && partIds[0] === 1;
+
 /** Price in rupees for a set of part ids (1-3). Owning all three parts uses the bundle price. */
-export const priceFor = (partIds, personalised) => {
+export const priceFor = (partIds, personalised, offer) => {
+  if (foundingApplies(partIds, personalised, offer)) return FOUNDING.price;
   const key = personalised ? 'per' : 'std';
   if (partIds.length === 3) return BUNDLE[key];
   return partIds.reduce((sum, id) => sum + PARTS[id - 1][key], 0);

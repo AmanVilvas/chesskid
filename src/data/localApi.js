@@ -3,7 +3,7 @@
 // only exists on the device where it was created. Passwords are stored as salted PBKDF2 hashes,
 // but this is a demo mode: switch back to the real API (VITE_USE_API=true) for real accounts.
 import { course1Sections } from '../parent/course1Sections';
-import { PARTS, PREVIEW_UNITS, priceFor } from '../home/data';
+import { PARTS, PREVIEW_UNITS, foundingApplies, priceFor } from '../home/data';
 
 const ACCOUNTS_KEY = 'ta-local-accounts';
 const SESSION_KEY = 'ta-local-session';
@@ -68,13 +68,14 @@ const hasCourse = () => purchasesOf(requireAccount().id).length > 0;
 const NEEDS_PURCHASE = 'Choose a course part to unlock your lessons.';
 
 /** Demo payment: records a purchase for this account. No money moves. */
-function demoPay({ parts, personalised } = {}) {
+function demoPay({ parts, personalised, offer } = {}) {
   const account = requireAccount();
   const ids = [...new Set((Array.isArray(parts) ? parts : []).map(Number))].filter((n) => n >= 1 && n <= PARTS.length).sort();
   if (!ids.length) fail('Choose at least one course part.');
   const owned = new Set(purchasesOf(account.id).flatMap((p) => p.parts));
   if (ids.some((id) => owned.has(id))) fail('You already have one of those parts.');
-  const purchase = { id: `DEMO-${Date.now().toString(36).toUpperCase()}`, parts: ids, personalised: Boolean(personalised), amount: priceFor(ids, Boolean(personalised)), at: new Date().toISOString(), child: null };
+  const applied = foundingApplies(ids, Boolean(personalised), offer) ? offer : null;
+  const purchase = { id: `DEMO-${Date.now().toString(36).toUpperCase()}`, parts: ids, personalised: Boolean(personalised), offer: applied, amount: priceFor(ids, Boolean(personalised), applied), at: new Date().toISOString(), child: null };
   const all = read(PURCHASES_KEY, {});
   write(PURCHASES_KEY, { ...all, [account.id]: [...purchasesOf(account.id), purchase] });
   return { purchase };

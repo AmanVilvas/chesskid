@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, MessageCircle } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { CtaBand, EASE, Faq, HOME_COURSE, Reveal, Scribble, SitePage, TESTIMONIALS, VideoFacade, wa } from './site';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { CERT_NOTE, CLASS_FORMAT, COUNTRIES, INTRO, PARTS, PHASES, PLANS, UNITS, inr } from './data';
 
 const CHIPS = ['30-minute classes', 'Personal or paired', 'Recording on request', '100% online', 'Certificates after a coach assessment'];
@@ -135,7 +136,7 @@ function Plans() {
           </Reveal>
         ))}
       </div>
-      <p className="pg-elsewhere">The introductory session is always one coach and one child, even if you are exploring paired classes. Living somewhere else? <a href={wa('Hi! Could you share the class prices for my country?')} target="_blank" rel="noreferrer"><MessageCircle size={15} /> Message us on WhatsApp</a> and we’ll share your price.</p>
+      <p className="pg-elsewhere">The introductory session is always one coach and one child, even if you are exploring paired classes. Living somewhere else? <a href={wa('Hi! Could you share the class prices for my country?')} target="_blank" rel="noreferrer"><WhatsAppIcon size={15} /> Message us on WhatsApp</a> and we’ll share your price.</p>
     </>
   );
 }

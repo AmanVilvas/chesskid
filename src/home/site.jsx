@@ -1,16 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Menu, MessageCircle, Play, Plus, X } from 'lucide-react';
+import { ArrowRight, Menu, Play, Plus, X } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
 import './academy.css';
 import { INTRO, PHONE, wa, HELP } from './data';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import './pages.css';
 
 /* ---------------------------------------------------------------- shared content */
 export const CHAT = wa('Hi! I have a question about The Thinking Academy.');
 export { PHONE, wa, HELP };
-export const HOME_COURSE = '/courses/beginner-chess';
+export const HOME_COURSE = '/home-course';
+export const BEGINNER_CHESS = '/courses/beginner-chess';
+export const PREVIEW = `${BEGINNER_CHESS}/preview`;
 export const EASE = [0.2, 0.8, 0.2, 1];
 
 export const COACHES = [
@@ -124,7 +127,7 @@ export function CtaBand({ title = <>Meet your child’s coach in an <em classNam
           <p>{text}</p>
           <div className="ah-cta-actions">
             <Link className="ah-btn ah-btn-cream" to="/book">{INTRO.cta} <ArrowRight size={16} /></Link>
-            <a className="ah-btn ah-btn-outline-light" href={CHAT} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Chat on WhatsApp</a>
+            <a className="ah-btn ah-btn-outline-light" href={CHAT} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Chat on WhatsApp</a>
           </div>
         </div>
         <div className="pg-cta-pieces" aria-hidden="true">
@@ -156,7 +159,11 @@ function useScrollOnRoute() {
   }, [pathname, hash]);
 }
 
-export function SiteHeader() {
+/** `strip` and `stripTo` let a campaign page put its own message in the top bar. */
+export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
+  // An in-page target stays a plain anchor, so it scrolls again when clicked twice.
+  const Strip = stripTo.startsWith('#') ? 'a' : Link;
+  const stripLink = stripTo.startsWith('#') ? { href: stripTo } : { to: stripTo };
   const { user } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -164,16 +171,16 @@ export function SiteHeader() {
   useEffect(() => { setOpen(false); }, [pathname]);
   return (
     <>
-      <Link className="ah-topbar" to="/book">
-        {INTRO.strip.split(' · ').map((part, i) => <span key={part}>{i > 0 && <i>·</i>}{part}</span>)}
-      </Link>
+      <Strip className="ah-topbar" {...stripLink}>
+        {strip.split(' · ').map((part, i) => <span key={part}>{i > 0 && <i>·</i>}{part}</span>)}
+      </Strip>
       <header className="ah-nav">
         <Link to="/" className="ah-logo">the thinking academy<span>.</span></Link>
         <nav aria-label="Main">
           {NAV.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'is-active' : '')}>{label}</NavLink>)}
         </nav>
         <div className="ah-nav-end">
-          <Link to={`${HOME_COURSE}/preview`} className="pg-try-pill"><Play size={13} fill="currentColor" /> Try it now</Link>
+          <Link to={PREVIEW} className="pg-try-pill"><Play size={13} fill="currentColor" /> Try it now</Link>
           <Link to={user ? '/parents' : '/login'} className="ah-signin">{user ? 'My account' : 'Parent Login'}</Link>
           <Link className="ah-btn ah-btn-clay ah-btn-sm" to="/book"><span className="pg-hide-sm">{INTRO.cta}</span><span className="pg-show-sm">{INTRO.short}</span></Link>
           <button type="button" className="pg-burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={22} /> : <Menu size={22} />}</button>
@@ -182,7 +189,7 @@ export function SiteHeader() {
       <AnimatePresence>
         {open && (
           <motion.nav className="pg-drawer" aria-label="Menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-            <Link to={`${HOME_COURSE}/preview`} className="pg-drawer-try"><Play size={16} fill="currentColor" /> Try it now: preview the course</Link>
+            <Link to={PREVIEW} className="pg-drawer-try"><Play size={16} fill="currentColor" /> Try it now: preview the course</Link>
             <Link to="/">Home</Link>
             {NAV.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
             <Link to="/book">{INTRO.cta}</Link>
@@ -214,7 +221,7 @@ export function SiteFooter() {
           <Link to="/programs">Live classes</Link>
           <Link to="/programs#plans">Plans and prices</Link>
           <Link to={HOME_COURSE}>Home Course</Link>
-          <Link to={`${HOME_COURSE}/preview`}>Course preview</Link>
+          <Link to={PREVIEW}>Course preview</Link>
         </div>
         <div>
           <h4>Academy</h4>
@@ -235,11 +242,11 @@ export function SiteFooter() {
   );
 }
 
-export function SitePage({ title, children, className = '' }) {
+export function SitePage({ title, children, className = '', strip, stripTo }) {
   useEffect(() => { document.title = title ? `${title} | The Thinking Academy` : 'The Thinking Academy'; }, [title]);
   return (
     <div className={`ah-root ${className}`}>
-      <SiteHeader />
+      <SiteHeader strip={strip} stripTo={stripTo} />
       <main>{children}</main>
       <SiteFooter />
     </div>

@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from './components/AuthContext';
 import { CoursesPage } from './components/CoursesPage';
 import { AdminDashboard } from './components/AdminDashboard';
 import { ExperienceModeProvider, useExperienceMode } from './components/ExperienceModeContext';
+import { WhatsAppFloat } from './home/WhatsAppFloat';
 
 // Kids World is loaded on demand (one chunk) so it does not add weight to the other pages.
 const KidsLayout = lazy(() => import('./kids/KidsLayout'));
@@ -19,6 +20,7 @@ const AboutPage = lazy(() => import('./home/AboutPage'));
 const ProgramsPage = lazy(() => import('./home/ProgramsPage'));
 const BookPage = lazy(() => import('./home/BookPage'));
 const HomeCoursePage = lazy(() => import('./home/HomeCoursePage'));
+const ForestPage = lazy(() => import('./home/ForestPage'));
 const PreviewPage = lazy(() => import('./home/PreviewPage'));
 const CheckoutPage = lazy(() => import('./home/CheckoutPage'));
 
@@ -74,11 +76,12 @@ export default function App() {
       <Route path="/login" element={<AuthPage key="login" mode="login" />} />
       <Route path="/signup" element={<AuthPage key="signup" mode="signup" />} />
       <Route path="/courses" element={<CoursesPage />} />
-      {/* The Home Course (Beginner Chess) has its own landing; other courses use the course template. */}
+      {/* "Home Course" in the menus opens the Magical Chess Forest. Beginner Chess keeps its full
+          course page, and other courses use the course template. */}
+      <Route path="/home-course" element={<Suspense fallback={<PageFallback />}><ForestPage /></Suspense>} />
       <Route path="/courses/beginner-chess" element={<Suspense fallback={<PageFallback />}><HomeCoursePage /></Suspense>} />
       <Route path="/courses/beginner-chess/preview" element={<Suspense fallback={<PageFallback />}><PreviewPage /></Suspense>} />
       <Route path="/checkout" element={<Suspense fallback={<PageFallback />}><CheckoutPage /></Suspense>} />
-      <Route path="/home-course" element={<Navigate to="/courses/beginner-chess" replace />} />
       <Route path="/courses/:slug" element={<CourseLandingPage />} />
       <Route path="/admin" element={<AdminDashboard />} />
 
@@ -94,6 +97,7 @@ export default function App() {
       {/* Fallback redirect to Home */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <WhatsAppFloat />
     </ExperienceModeProvider>
     </AuthProvider>
   );

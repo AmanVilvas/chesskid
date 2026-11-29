@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, animate, motion, useInView, useReducedMotion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Check, MessageCircle, Play, Star } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Play, Star } from 'lucide-react';
 import { CourseChessPiece } from '../components/CourseChessPiece';
 import { Character } from '../kids/Characters';
-import { CHAT, COACHES, EASE, HOME_COURSE, Reveal, Scribble, SiteFooter, SiteHeader, TESTIMONIALS } from './site';
+import { CHAT, COACHES, EASE, HOME_COURSE, PREVIEW, Reveal, Scribble, SiteFooter, SiteHeader, TESTIMONIALS } from './site';
+import { WhatsAppIcon } from './WhatsAppIcon';
 import { CERT_NOTE, INTRO, PARTS, PLANS, inr } from './data';
 import { KnightBoard } from './KnightBoard';
 
@@ -302,7 +303,7 @@ export function AcademyHome() {
               <a className="ah-btn ah-btn-line" href="#ways">Compare Learning Options</a>
             </Reveal>
             <Reveal delay={0.18}>
-              <Link to={`${HOME_COURSE}/preview`} className="ah-try">
+              <Link to={PREVIEW} className="ah-try">
                 <span className="ah-try-badge"><Play size={14} fill="currentColor" /> Try it now</span>
                 <span className="ah-try-copy"><b>Preview the Home Course, right here.</b><small>Two full units: a video from Rathish, an animated lesson, a puzzle sheet and a worksheet. No account needed.</small></span>
                 <ArrowRight size={18} />
@@ -384,7 +385,7 @@ export function AcademyHome() {
               <p>A 30-minute online session with one coach and one child. No payment details needed. We will arrange a suitable time on WhatsApp.</p>
               <div className="ah-cta-actions">
                 <Link className="ah-btn ah-btn-cream" to="/book">{INTRO.cta} <ArrowRight size={16} /></Link>
-                <a className="ah-btn ah-btn-outline-light" href={CHAT} target="_blank" rel="noreferrer"><MessageCircle size={16} /> Chat on WhatsApp</a>
+                <a className="ah-btn ah-btn-outline-light" href={CHAT} target="_blank" rel="noreferrer"><WhatsAppIcon size={18} /> Chat on WhatsApp</a>
               </div>
             </div>
             <div className="ah-cta-crew" aria-hidden="true">
