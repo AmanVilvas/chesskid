@@ -6,7 +6,9 @@ import { useAuth } from '../components/AuthContext';
 import './academy.css';
 import { INTRO, PHONE, wa, HELP } from './data';
 import { WhatsAppIcon } from './WhatsAppIcon';
+import { InstagramIcon, YouTubeIcon } from './SocialIcons';
 import './pages.css';
+import './rebuild.css';
 
 /* ---------------------------------------------------------------- shared content */
 export const CHAT = wa('Hi! I have a question about The Thinking Academy.');
@@ -14,6 +16,9 @@ export { PHONE, wa, HELP };
 export const HOME_COURSE = '/home-course';
 export const BEGINNER_CHESS = '/courses/beginner-chess';
 export const PREVIEW = `${BEGINNER_CHESS}/preview`;
+/** The booking form on the live classes page. */
+export const BOOK_SESSION = '/programs#book';
+export const EMAIL = 'rathishravi98@gmail.com';
 export const EASE = [0.2, 0.8, 0.2, 1];
 
 export const COACHES = [
@@ -117,7 +122,7 @@ export function Faq({ items }) {
   );
 }
 
-export function CtaBand({ title = <>Meet your child’s coach in an <em className="ah-gold">introductory session.</em></>, text = 'A 30-minute online session with one coach and one child. No payment details needed. We will arrange a suitable time on WhatsApp.', kicker }) {
+export function CtaBand({ title = <>Meet your child’s coach in an <em className="ah-gold">introductory session.</em></>, text = 'A 30-minute online session with one coach and one child, for ₹499. We will arrange a suitable time on WhatsApp.', kicker }) {
   return (
     <section className="ah-wrap ah-cta-wrap">
       <Reveal className="ah-cta pg-cta">
@@ -141,9 +146,9 @@ export function CtaBand({ title = <>Meet your child’s coach in an <em classNam
 }
 
 /* ---------------------------------------------------------------- header + footer */
-const NAV = [
-  ['/programs', 'Live Classes'],
-  [HOME_COURSE, 'Home Course'],
+export const NAV = [
+  [HOME_COURSE, 'Cartoon lessons'],
+  ['/programs', 'Live classes'],
   ['/little-wins', 'Little Wins'],
   ['/about', 'About'],
 ];
@@ -201,52 +206,93 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
   );
 }
 
+/**
+ * The lighter header of the redesigned pages. A browsing page gets the menu links; a page with one
+ * job (`cta`) shows only Parent login and that button.
+ */
+export function PlainHeader({ links = [], cta, strip, stripTo }) {
+  const { user } = useAuth();
+  useScrollOnRoute();
+  const account = <Link to={user ? '/parents' : '/login'} className={cta ? 'rb-head-login' : 'rb-head-pill'}>{user ? 'My account' : 'Parent login'}</Link>;
+  return (
+    <>
+      {strip && (
+        <a className="ah-topbar rb-strip" href={stripTo}>
+          {strip.split(' · ').map((part, i) => <span key={part}>{i > 0 && <i>·</i>}{part}</span>)}
+        </a>
+      )}
+      <header className="rb-head">
+        <div className="rb-wrap rb-head-row">
+          <Link to="/" className="ah-logo">the thinking academy<span>.</span></Link>
+          <div className="rb-head-end">
+            {links.length > 0 && (
+              <nav aria-label="Main">{links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}</nav>
+            )}
+            {account}
+            {cta && (cta.to.startsWith('#')
+              ? <a className="rb-btn rb-btn-clay rb-btn-sm" href={cta.to}>{cta.label}</a>
+              : <Link className="rb-btn rb-btn-clay rb-btn-sm" to={cta.to}>{cta.label}</Link>)}
+          </div>
+        </div>
+      </header>
+    </>
+  );
+}
+
 export function SiteFooter() {
   const { user } = useAuth();
   return (
-    <footer className="ah-foot" id="contact">
-      <div className="ah-zigzag" aria-hidden="true" />
-      <div className="ah-wrap ah-foot-grid">
+    <footer className="rb-foot" id="contact">
+      <div className="rb-wrap rb-foot-grid">
         <div>
           <p className="ah-logo ah-logo-light">the thinking academy<span>.</span></p>
-          <p className="ah-foot-copy">Online chess learning for children aged 4–6, with personal classes, paired classes and a parent-guided Home Course from The Thinking Academy.</p>
-          <div className="pg-social">
-            <a href="https://www.instagram.com/chesswithrathish/" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://www.youtube.com/@ChesswithRathish" target="_blank" rel="noreferrer">YouTube</a>
-            <a href="https://www.linkedin.com/in/rathish-ravi-2492651a3/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <p className="rb-foot-copy">Helping children aged 4 to 6 learn to think for themselves, through chess.</p>
+          <div className="rb-social">
+            <a href="https://www.instagram.com/chesswithrathish/" target="_blank" rel="noreferrer" aria-label="Instagram"><InstagramIcon /></a>
+            <a href="https://www.youtube.com/@ChesswithRathish" target="_blank" rel="noreferrer" aria-label="YouTube"><YouTubeIcon /></a>
+            <a href={CHAT} target="_blank" rel="noreferrer" aria-label="WhatsApp"><WhatsAppIcon size={19} /></a>
           </div>
         </div>
         <div>
           <h4>Learn</h4>
+          <Link to={HOME_COURSE}>Animated Chess Lessons</Link>
+          <Link to={`${HOME_COURSE}#lessons`}>First 4 lessons</Link>
           <Link to="/programs">Live classes</Link>
-          <Link to="/programs#plans">Plans and prices</Link>
-          <Link to={HOME_COURSE}>Home Course</Link>
-          <Link to={PREVIEW}>Course preview</Link>
+          <Link to={BOOK_SESSION}>Book a ₹499 Introductory Session</Link>
         </div>
         <div>
           <h4>Academy</h4>
-          <Link to="/about">About &amp; coaches</Link>
-          <Link to="/little-wins">Little wins</Link>
-          <Link to="/book">{INTRO.cta}</Link>
-          <Link to={user ? '/parents' : '/login'}>Parent Login</Link>
+          <Link to="/about">About us</Link>
+          <Link to="/about#coaches">Our coaches</Link>
+          <Link to="/little-wins">Little Wins</Link>
+          <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
         </div>
         <div>
           <h4>Contact</h4>
-          <a href={`tel:+${PHONE}`}>+91-7448408684 (call or WhatsApp)</a>
-          <a href="mailto:rathishravi98@gmail.com">rathishravi98@gmail.com</a>
+          <a href={`tel:+${PHONE}`}>+91 74484 08684 (call or WhatsApp)</a>
+          <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
           <span>110b Bungalow Medu, Mettupalayam, Coimbatore District, Tamil Nadu 641301, India</span>
         </div>
       </div>
-      <p className="ah-wrap ah-foot-legal">© 2026 The Thinking Academy</p>
+      <div className="rb-wrap rb-foot-base ah-foot-legal">
+        <p>© 2026 The Thinking Academy</p>
+        <p>
+          <Link to="/privacy">Privacy policy</Link>
+          <Link to="/terms">Terms</Link>
+          <Link to="/refund-policy">Refund policy</Link>
+          <a href={CHAT} target="_blank" rel="noreferrer">Contact us</a>
+        </p>
+      </div>
     </footer>
   );
 }
 
-export function SitePage({ title, children, className = '', strip, stripTo }) {
-  useEffect(() => { document.title = title ? `${title} | The Thinking Academy` : 'The Thinking Academy'; }, [title]);
+/** `plain` swaps in the redesigned header; other pages keep the full one. */
+export function SitePage({ title, fullTitle, children, className = '', strip, stripTo, plain }) {
+  useEffect(() => { document.title = fullTitle || (title ? `${title} | The Thinking Academy` : 'The Thinking Academy'); }, [title, fullTitle]);
   return (
     <div className={`ah-root ${className}`}>
-      <SiteHeader strip={strip} stripTo={stripTo} />
+      {plain ? <PlainHeader {...plain} /> : <SiteHeader strip={strip} stripTo={stripTo} />}
       <main>{children}</main>
       <SiteFooter />
     </div>

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Check, CheckCheck, Copy, Mail, MapPin, Phone, Send } from 'lucide-react';
 import { CHAT, EASE, Faq, PHONE, Reveal, SitePage } from './site';
 import { WhatsAppIcon } from './WhatsAppIcon';
-import { PLANS } from './data';
+import { INTRO, PLANS } from './data';
 
 const AGES = ['4 years', '5 years', '6 years', 'Other'];
 const COUNTRIES = ['India', 'UAE', 'USA', 'UK', 'Canada', 'Australia', 'Singapore', 'Malaysia', 'Other'];
@@ -17,11 +17,11 @@ const STEPS = [
   ['Send the enquiry on WhatsApp', 'Press the button above, review the prepared message and press Send.'],
   ['Agree a suitable time', 'Our team replies on WhatsApp and offers a few times that suit your time zone, such as mornings, evenings or weekends.'],
   ['Join the introductory session', 'You will join the 30-minute session using the joining details we send.'],
-  ['Discuss a paid plan if you wish', 'If your child enjoyed it, we can talk about what comes next. No pressure either way.'],
+  ['Discuss a monthly plan if you wish', 'If your child enjoyed it, we can talk about what comes next. No pressure either way.'],
 ];
 
 const FAQS = [
-  ['Do I need to pay to book?', 'No. No payment details are needed to book an introductory session. You only choose a plan if your child enjoys it and you wish to continue.'],
+  ['What does it cost?', 'The Introductory Session is ₹499. No payment details are asked for on this page; we confirm the time and the fee with you on WhatsApp. You only choose a monthly plan if your child enjoys it.'],
   ['Can I sit in on the class?', 'Yes, and we encourage it for the first few classes. Young children settle faster when a parent is nearby.'],
   ['We live outside India. Will the timings work?', 'Yes. Classes run mornings, evenings and weekends for families in the UAE, the US, the UK, Canada, Australia, Singapore and beyond.'],
   ['Why is the introductory session one coach and one child if we are interested in paired classes?', 'The introductory session is always one coach and one child, so your coach can get to know your child. You can tell us your preferred plan and change your mind at any time.'],
@@ -54,7 +54,7 @@ function Chips({ label, options, value, onChange, required, name, error, id }) {
 
 function buildMessage(f) {
   const lines = [
-    'Hi! I’d like to book an introductory session (30 minutes, one coach, one child).',
+    `Hi! I’d like to book an Introductory Session (30 minutes, one coach, one child, ${INTRO.fee}).`,
     '',
     `Parent: ${f.parent.trim() || '…'}`,
     `Child’s age: ${f.age || '…'}`,
@@ -107,10 +107,10 @@ export default function BookPage() {
         <div className="pg-book-intro">
           <Reveal><span className="ah-kicker">Introductory session</span></Reveal>
           <Reveal delay={0.05}><h1>Book your child’s <em>introductory session.</em></h1></Reveal>
-          <Reveal delay={0.1}><p className="ah-lead">A 30-minute online session with one coach and one child. No chess experience or payment details needed. Tell us your child’s age and country, then contact us on WhatsApp to arrange a time.</p></Reveal>
+          <Reveal delay={0.1}><p className="ah-lead">A 30-minute online session with one coach and one child, for ₹499. No chess experience needed. Tell us your child’s age and country, then contact us on WhatsApp to arrange a time.</p></Reveal>
           <Reveal delay={0.14} as="ul" className="pg-ticks">
             <li><Check size={16} strokeWidth={3} /> 30 minutes, online, with a FIDE-rated coach</li>
-            <li><Check size={16} strokeWidth={3} /> No payment details needed</li>
+            <li><Check size={16} strokeWidth={3} /> ₹499, confirmed with you on WhatsApp</li>
             <li><Check size={16} strokeWidth={3} /> No chess knowledge needed, for you or your child</li>
           </Reveal>
 

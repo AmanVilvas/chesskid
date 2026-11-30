@@ -4,7 +4,8 @@ export const INTRO = {
   name: 'introductory session',
   cta: 'Book an Introductory Session',
   short: 'Book a session',
-  strip: 'Chess for ages 4–6 · Live classes and a paid Home Course · Meet your coach in an introductory session',
+  fee: '₹499',
+  strip: 'Chess for ages 4–6 · Live classes and Animated Chess Lessons · Introductory Session ₹499',
 };
 
 export const PLANS = {
@@ -78,11 +79,12 @@ export const wa = (text) => `https://wa.me/${PHONE}?text=${encodeURIComponent(te
 export const HELP = wa('Hi! I need help with my parent login for The Thinking Academy.');
 
 /**
- * Founding Families offer: Part 1, Standard version, offered from the Magical Chess Forest page.
+ * Founding Families offer: Part 1, Standard version. Closed since the lessons page was redesigned
+ * around the regular prices; set `active: true` to bring it back.
  * `seatsLeft` and `endsOn` ('YYYY-MM-DD') stay null until the academy has real figures; the page
  * only shows a count or a countdown when they are filled in. Set `active: false` to close the offer.
  */
-export const FOUNDING = { active: true, id: 'founding', price: 499, seats: 50, seatsLeft: null, endsOn: null };
+export const FOUNDING = { active: false, id: 'founding', price: 499, seats: 50, seatsLeft: null, endsOn: null };
 export const foundingDaysLeft = (now = Date.now()) => (FOUNDING.endsOn ? Math.max(0, Math.ceil((new Date(`${FOUNDING.endsOn}T23:59:59`).getTime() - now) / 86400000)) : null);
 export const foundingOpen = () => FOUNDING.active && FOUNDING.seatsLeft !== 0 && foundingDaysLeft() !== 0;
 export const foundingApplies = (partIds, personalised, offer) => offer === FOUNDING.id && foundingOpen() && !personalised && partIds.length === 1 && partIds[0] === 1;

@@ -1,102 +1,112 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, RotateCw } from 'lucide-react';
-import { COACHES, CtaBand, Reveal, Scribble, SitePage } from './site';
+import { CoachFace, Stats } from './blocks';
 import { INTRO } from './data';
+import { BOOK_SESSION, COACHES, HOME_COURSE, NAV, SitePage } from './site';
 
-const FLOATS = [
-  { value: '1670', label: 'Rathish’s FIDE rating', pos: { top: '8%', left: '-4%' }, delay: 0 },
-  { value: '7+', label: 'years Rathish has coached children', pos: { top: '30%', right: '-6%' }, delay: 0.6 },
-  { value: '200+', label: 'students taught', pos: { bottom: '22%', left: '-8%' }, delay: 1.2 },
-  { value: '6', label: 'FIDE-rated coaches', pos: { bottom: '6%', right: '2%' }, delay: 1.8 },
+const BELIEFS = [
+  ['Play before rules', 'Every idea starts as a story or a game. Children learn best when they don’t notice they’re learning.'],
+  ['Small steps, never rushed', 'One idea at a time. A child moves on when they can do it alone, not when the calendar says so.'],
+  ['Parents are part of it', 'Short guides and regular updates, so you can keep the thinking going at home.'],
+  ['Thinking over trophies', 'Prizes are fun, but the real win is a child who stops and thinks before they move.'],
 ];
 
-function CoachCard({ coach, index }) {
-  const [flipped, setFlipped] = useState(false);
-  return (
-    <Reveal delay={(index % 3) * 0.08} className="pg-flip-wrap">
-      <button type="button" className={`pg-flip ${flipped ? 'is-flipped' : ''}`} onClick={() => setFlipped((f) => !f)} aria-pressed={flipped}
-        aria-label={`${coach.name}, ${coach.role}. ${flipped ? 'Showing what a parent says.' : 'Tap to see what a parent says.'}`}>
-        <span className="pg-flip-inner">
-          <span className="pg-flip-face pg-flip-front" style={{ background: coach.tint }}>
-            <img src={coach.photo} alt="" loading="lazy" style={{ objectPosition: coach.pos }} />
-            <span className="pg-flip-hint"><RotateCw size={13} /> A parent says</span>
-          </span>
-          <span className="pg-flip-face pg-flip-back">
-            <span className="pg-flip-mark" aria-hidden="true">“</span>
-            <span className="pg-flip-quote">{coach.quote}</span>
-            <span className="pg-flip-who">A parent, about {coach.name.split(' ')[0]}</span>
-          </span>
-        </span>
-      </button>
-      <span className="ah-coach-role">{coach.role}</span>
-      <h3 className="pg-coach-name">{coach.name}</h3>
-      <ul className="pg-coach-facts"><li><b>Chess</b>{coach.credential}</li><li><b>Experience</b>{coach.experience}</li></ul>
-      <p className="pg-coach-text"><b>With children:</b> {coach.approach}</p>
-    </Reveal>
-  );
-}
+const ABOUT_COACH = {
+  rathish: 'Built the 4 to 6 curriculum and trains every coach on it.',
+  gaayathri: 'Turns “I don’t like chess” into “when’s my next class?”',
+  rakesh: 'Chess coach and psychotherapist. Flexible and patient with younger kids.',
+  lakshaya: 'Calm and soft-spoken, a favourite with shy children.',
+  honnesha: 'Sincere and patient, focused on each child’s level.',
+  roshan: 'Trained in our method for ages 4 to 6.',
+};
+
+const LESSONS = `${HOME_COURSE}#lessons`;
 
 export default function AboutPage() {
-  const reduce = useReducedMotion();
   return (
-    <SitePage title="About us">
-      <section className="ah-wrap pg-hero pg-hero-about">
-        <div>
-          <Reveal><span className="ah-kicker">About us</span></Reveal>
-          <Reveal delay={0.05}><h1>The people teaching your <em>4 to 6 year old.</em></h1></Reveal>
-          <Reveal delay={0.1}><p className="ah-lead">A small team of six FIDE-rated coaches, led by Rathish, who teach one thing: <Scribble>helping young children learn to think</Scribble> through chess.</p></Reveal>
-          <Reveal delay={0.15} className="ah-actions">
-            <Link className="ah-btn ah-btn-dark" to="/book">{INTRO.cta} <ArrowRight size={16} /></Link>
-            <a className="ah-btn ah-btn-line" href="#coaches">Meet the coaches</a>
-          </Reveal>
+    <SitePage title="About us" className="rb-page" plain={{ links: NAV.filter(([to]) => to !== '/about') }}>
+      <section className="rb-about-hero">
+        <div className="rb-wrap rb-centre">
+          <span className="rb-eyebrow">About The Thinking Academy</span>
+          <h1>We help young children learn to <em>think.</em></h1>
+          <p className="rb-lead">The Thinking Academy teaches children aged 4 to 6 to pause, look carefully and decide for themselves. Chess is how we do it.</p>
         </div>
-        <Reveal delay={0.1} className="pg-portrait">
-          <img src="/academy/home-hero.jpg" alt="Rathish, founder and head coach, smiling at a chessboard" />
-          {FLOATS.map((f) => (
-            <motion.span key={f.label} className="pg-float" style={f.pos} animate={reduce ? undefined : { y: [0, -8, 0] }} transition={{ duration: 3.2, repeat: Infinity, delay: f.delay, ease: 'easeInOut' }}>
-              <b>{f.value}</b><small>{f.label}</small>
-            </motion.span>
-          ))}
-        </Reveal>
       </section>
 
-      <section className="ah-section ah-wrap pg-letter-wrap">
-        <Reveal className="pg-letter" as="article">
-          <span className="pg-stamp" aria-hidden="true"><img src="/pieces/chessnut/wK.svg" alt="" /></span>
-          <span className="ah-kicker">A note to parents</span>
-          <h2>A small team, <em>built for ages 4 to 6.</em></h2>
-          <p>We are a small team of chess coaches focused on children aged 4–6. We use stories, mini-games and practice to help beginners learn at a manageable pace.</p>
-          <p>Rathish leads the team and trains coaches on our shared curriculum. Each coach adapts the lesson to the child, while following the same core learning goals.</p>
-          <p>Parents can begin with an introductory session to meet a coach and see how their child responds.</p>
-          <details className="pg-more-note">
-            <summary>More about our background</summary>
-            <p>We are not a large corporate academy, and we don’t try to be one. Each member of our team comes from a strong academic and professional background alongside competitive chess. Some of us balance chess with careers in engineering, physiotherapy and higher education, while others have chosen to pursue chess full-time. What unites us is not branding or scale, but a genuine respect for learning, discipline, and the role chess plays in developing clear thinking.</p>
-            <p>We coach because we believe chess is one of the most effective tools to help children think independently, plan ahead and make better decisions. Our goal is not to create copies of ourselves, but to help children grow into confident thinkers who can analyse situations, handle pressure, and learn from both success and failure.</p>
-            <p>That is why our program is built only for children aged 4 to 6. It is the age when the habits of thinking are formed, and we believe the youngest learners deserve a program built entirely for them.</p>
-          </details>
-          <footer className="pg-sign">
-            <img src="/academy/coach-rathish.avif" alt="" />
-            <span><b className="pg-signature">Rathish</b><small>Founder &amp; Head Coach, The Thinking Academy</small></span>
-          </footer>
-        </Reveal>
-      </section>
-
-      <section className="ah-section ah-wrap" id="coaches">
-        <div className="ah-head-split">
+      <section className="rb-band rb-cocoa">
+        <div className="rb-wrap rb-mission">
           <div>
-            <Reveal><span className="ah-kicker">Meet the coaches</span></Reveal>
-            <Reveal delay={0.05}><h2>Six coaches. <em>One way of teaching little kids.</em></h2></Reveal>
+            <span className="rb-eyebrow">Our mission</span>
+            <h2>Help every young child build the habit of thinking for themselves.</h2>
+            <p>Today’s children will grow up with an answer for everything, one tap away. That makes the ability to stop, think and choose more valuable, not less. We start at 4, when these habits are first forming, and we build them through play.</p>
           </div>
-          <Reveal delay={0.1}><p className="ah-sub">Every coach is FIDE-rated and trained on the same 4 to 6 curriculum, so every class follows the same core learning goals, whoever teaches it.</p></Reveal>
-        </div>
-        <div className="pg-coach-grid">
-          {COACHES.map((coach, i) => <CoachCard key={coach.id} coach={coach} index={i} />)}
+          <div>
+            <span className="rb-eyebrow">Our vision</span>
+            <h2>A thinking school every family can reach.</h2>
+            <p>From small towns to big cities, in India and around the world, we want every young child to have a joyful way to learn to think: at home with cartoons, or live with a coach.</p>
+          </div>
         </div>
       </section>
 
-      <CtaBand title={<>Meet a coach in an <em className="ah-gold">introductory session.</em></>} text="We will arrange a suitable time on WhatsApp. No payment details needed." />
+      <section className="rb-band rb-paper">
+        <div className="rb-wrap">
+          <h2>What we believe</h2>
+          <ul className="rb-three">
+            {BELIEFS.map(([title, text], i) => <li key={title} className={`rb-card ${i === 3 ? 'is-wide' : ''}`}><h3>{title}</h3><p>{text}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="rb-band rb-cream">
+        <div className="rb-wrap">
+          <h2>One course. Two ways to learn it.</h2>
+          <p className="rb-sub">The same 30 lessons, from the first piece to playing real games.</p>
+          <div className="rb-two">
+            <div className="is-dark">
+              <span className="rb-eyebrow">At home, with cartoons</span>
+              <h3>Animated Chess Lessons</h3>
+              <p>2-minute cartoon lessons you watch together, with a worksheet and a mini-game for each.</p>
+              <Link to={LESSONS}>Watch the first 4 lessons</Link>
+            </div>
+            <div>
+              <span className="rb-eyebrow">Live, with a coach</span>
+              <h3>Live online classes</h3>
+              <p>A FIDE-rated coach teaches your child one-on-one or in a pair, eight 30-minute classes a month.</p>
+              <Link to={BOOK_SESSION}>Book a {INTRO.fee} Introductory Session</Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="rb-band" style={{ padding: '56px 0' }} aria-label="The academy in numbers">
+        <div className="rb-wrap">
+          <Stats className="is-spread" items={[['200+', 'children taught'], ['30 lessons', 'one curriculum for ages 4–6'], ['6', 'FIDE-rated coaches'], ['India, US, UK', 'and more countries']]} />
+        </div>
+      </section>
+
+      <section className="rb-band rb-cream" id="coaches">
+        <div className="rb-wrap">
+          <h2>The team</h2>
+          <p className="rb-sub">Patient people and rated players, all trained in one way of teaching little children.</p>
+          <ul className="rb-team">
+            {COACHES.map((coach) => (
+              <li key={coach.id}>
+                <CoachFace coach={coach} />
+                <div><h3>{coach.name}</h3><small>{coach.role}</small><p>{ABOUT_COACH[coach.id]}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="rb-band">
+        <div className="rb-wrap rb-centre">
+          <h2>Start your child’s thinking journey.</h2>
+          <div className="rb-actions">
+            <Link className="rb-btn rb-btn-clay" to={LESSONS}>Watch the lessons</Link>
+            <Link className="rb-btn rb-btn-line" to={BOOK_SESSION}>Book a {INTRO.fee} Introductory Session</Link>
+          </div>
+        </div>
+      </section>
     </SitePage>
   );
 }

@@ -23,6 +23,7 @@ const HomeCoursePage = lazy(() => import('./home/HomeCoursePage'));
 const ForestPage = lazy(() => import('./home/ForestPage'));
 const PreviewPage = lazy(() => import('./home/PreviewPage'));
 const CheckoutPage = lazy(() => import('./home/CheckoutPage'));
+const PolicyPage = lazy(() => import('./home/PolicyPage'));
 
 /** Entry point for the parent view: requires a signed-in grown-up. */
 function ParentsEntry() {
@@ -65,6 +66,9 @@ export default function App() {
       <Route path="/little-wins" element={<Suspense fallback={<PageFallback />}><LittleWinsPage /></Suspense>} />
       <Route path="/about" element={<Suspense fallback={<PageFallback />}><AboutPage /></Suspense>} />
       <Route path="/book" element={<Suspense fallback={<PageFallback />}><BookPage /></Suspense>} />
+      {[['privacy', '/privacy'], ['terms', '/terms'], ['refund', '/refund-policy']].map(([kind, path]) => (
+        <Route key={kind} path={path} element={<Suspense fallback={<PageFallback />}><PolicyPage key={kind} kind={kind} /></Suspense>} />
+      ))}
       {/* Older addresses */}
       <Route path="/pricing" element={<Navigate to="/programs#plans" replace />} />
       <Route path="/book-1-1" element={<Navigate to="/book" replace />} />
@@ -76,8 +80,8 @@ export default function App() {
       <Route path="/login" element={<AuthPage key="login" mode="login" />} />
       <Route path="/signup" element={<AuthPage key="signup" mode="signup" />} />
       <Route path="/courses" element={<CoursesPage />} />
-      {/* "Home Course" in the menus opens the Magical Chess Forest. Beginner Chess keeps its full
-          course page, and other courses use the course template. */}
+      {/* "Cartoon lessons" in the menus opens /home-course. Beginner Chess keeps its full course
+          page, and other courses use the course template. */}
       <Route path="/home-course" element={<Suspense fallback={<PageFallback />}><ForestPage /></Suspense>} />
       <Route path="/courses/beginner-chess" element={<Suspense fallback={<PageFallback />}><HomeCoursePage /></Suspense>} />
       <Route path="/courses/beginner-chess/preview" element={<Suspense fallback={<PageFallback />}><PreviewPage /></Suspense>} />
