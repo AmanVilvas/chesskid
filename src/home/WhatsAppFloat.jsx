@@ -24,10 +24,7 @@ export function WhatsAppFloat() {
   return (
     <a className="wa-float" href={messageFor(pathname)} target="_blank" rel="noreferrer" aria-label="Need help? Chat with us on WhatsApp">
       <span className="wa-float-label">Need Help?</span>
-      <span className="wa-float-button">
-        <i aria-hidden="true" />
-        <span><WhatsAppIcon size={32} /></span>
-      </span>
+      <span className="wa-float-button"><WhatsAppIcon size={32} /></span>
     </a>
   );
 }

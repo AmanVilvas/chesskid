@@ -1,9 +1,7 @@
 .wa-float { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: 10px; font-family: 'Outfit', system-ui, sans-serif; text-decoration: none; }
 .wa-float-label { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 99px; background: #fff; color: #1F1A17; font-size: 15px; font-weight: 600; white-space: nowrap; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, .35); }
-.wa-float-button { position: relative; display: block; width: 60px; height: 60px; }
-.wa-float-button i { position: absolute; top: -9px; left: -5px; width: 28px; height: 28px; border-radius: 50%; background: #F9C31F; }
-.wa-float-button > span { position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); transition: transform .18s; }
-.wa-float:hover .wa-float-button > span { transform: scale(1.07); }
+.wa-float-button { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .45); transition: transform .18s; }
+.wa-float:hover .wa-float-button { transform: scale(1.07); }
 .wa-float:focus-visible { outline: 3px solid #128C4B; outline-offset: 4px; border-radius: 99px; }
 /* room to scroll the last footer line clear of the button */
 .ah-root .ah-foot-legal { padding-bottom: 96px; }
