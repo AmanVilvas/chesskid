@@ -162,7 +162,7 @@ export default function ProgramsPage() {
         <div className="rb-wrap rb-narrow">
           <h2>Parents ask</h2>
           <ParentsAsk items={FAQS} />
-          <p className="rb-small" style={{ marginTop: 26 }}>Rather learn at home with cartoons? <Link className="rb-link" to={`${HOME_COURSE}#lessons`}>Watch the first 4 lessons</Link></p>
+          <p className="rb-small" style={{ marginTop: 26 }}>Rather learn at home with cartoons? <Link className="rb-link" to={`${HOME_COURSE}#lessons`}>Watch the first 5 lessons</Link></p>
         </div>
       </section>
       <ActionDock target="book" to="#book" label={`Book a session · ${INTRO.fee}`} whatsapp={wa('Hi! I have a question about the live classes.')} />

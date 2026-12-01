@@ -16,7 +16,7 @@ import './preview.css';
 const WORKSHEETS = wa('Hi! Please send me the lesson worksheets. My child’s age is: ');
 const QUESTION = wa('Hi! I have a question about the Animated Chess Lessons.');
 const ABROAD = wa('Hi! I live outside India. What is the price of the Animated Chess Lessons in my country?');
-const GAME_UNITS = [[1, 'The Rook'], [2, 'The Bishops']];
+const GAME_UNITS = [[1, 'The Rook'], [2, 'The Bishops'], [3, 'The Queen'], [4, 'The King'], [5, 'The Pawn']];
 
 const FAQS = [
   ['I don’t know chess. Can I still help my child?', 'Yes. Every lesson comes with a 2-minute parent guide that shows you what to say and do, so you learn it together.'],
@@ -77,37 +77,37 @@ export default function ForestPage() {
     <SitePage
       title="Animated Chess Lessons · Ages 4–6"
       className="rb-page"
-      plain={{ strip: 'The first 4 lessons are on us · Ages 4–6', stripTo: '#lessons', cta: { to: '#watch', label: 'Watch lessons' } }}
+      plain={{ strip: 'The intros and first 5 lessons are on us · Ages 4–6', stripTo: '#lessons', cta: { to: '#watch', label: 'Watch lessons' } }}
     >
       <section className="rb-watch rb-cocoa" id="watch">
         <div className="rb-wrap rb-watch-grid">
           <div>
             <span className="rb-tag">Animated Chess Lessons</span>
             <h1>Chess adventures for <em>little explorers.</em></h1>
-            <p className="rb-lead">Pogo the panda, Fifi and Bunny teach your child one chess rule in every 2-minute cartoon lesson. The first 4 are on us, so watch them together.</p>
+            <p className="rb-lead">Pogo the panda, Fifi and Bunny teach your child one chess rule in every 2-minute cartoon lesson. The intros and first 5 lessons are on us, so watch them together.</p>
             <div className="rb-actions">
-              <button type="button" className="rb-btn rb-btn-gold" onClick={() => choose(0)}><Play size={16} fill="currentColor" /> Watch lesson 1</button>
+              <button type="button" className="rb-btn rb-btn-gold" onClick={() => choose(0)}><Play size={16} fill="currentColor" /> Watch Intro 1</button>
               <a className="rb-btn rb-btn-ghost" href={WORKSHEETS} target="_blank" rel="noreferrer"><WhatsAppIcon size={19} /> Worksheets on WhatsApp</a>
             </div>
             <p className="rb-small" style={{ marginTop: 26 }}>Ages 4–6 · You don’t need to know chess</p>
           </div>
           <div className="rb-player" ref={screenRef}>
             <Screen key={lesson.id} lesson={lesson} playing={playing} onPlay={() => setPlaying(true)} />
-            <p aria-live="polite">Lesson {active + 1} · {lesson.title}{lesson.length ? ` · ${lesson.length}` : ''}</p>
+            <p aria-live="polite">{lesson.kind} · {lesson.title} · {lesson.length}</p>
           </div>
         </div>
       </section>
 
       <section className="rb-band rb-cream" id="lessons">
         <div className="rb-wrap">
-          <h2>Your 4 lessons, on us</h2>
-          <p className="rb-sub">Watch them in order. About 2 minutes each, one rule at a time.</p>
+          <h2>Seven videos, on us</h2>
+          <p className="rb-sub">Start with the two intros, then one piece at a time. About 2 minutes each.</p>
           <ol className="rb-four">
             {LESSONS.map((item, i) => (
               <li key={item.id}>
                 <button type="button" className={`rb-lesson ${playing && i === active ? 'is-on' : ''}`} onClick={() => choose(i)}>
                   <i aria-hidden="true"><Play size={18} fill="currentColor" /></i>
-                  <span><small>Lesson {i + 1}</small><b>{item.title}</b></span>
+                  <span><small>{item.kind}</small><b>{item.title}</b></span>
                 </button>
               </li>
             ))}

@@ -65,7 +65,7 @@ export default function AboutPage() {
               <span className="rb-eyebrow">At home, with cartoons</span>
               <h3>Animated Chess Lessons</h3>
               <p>2-minute cartoon lessons you watch together, with a worksheet and a mini-game for each.</p>
-              <Link to={LESSONS}>Watch the first 4 lessons</Link>
+              <Link to={LESSONS}>Watch the first 5 lessons</Link>
             </div>
             <div>
               <span className="rb-eyebrow">Live, with a coach</span>

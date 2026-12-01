@@ -267,7 +267,7 @@ export function SiteFooter() {
         <div>
           <h4>Learn</h4>
           <Link to={HOME_COURSE}>Animated Chess Lessons</Link>
-          <Link to={`${HOME_COURSE}#lessons`}>First 4 lessons</Link>
+          <Link to={`${HOME_COURSE}#lessons`}>First 5 lessons</Link>
           <Link to="/programs">Live classes</Link>
           <Link to={BOOK_SESSION}>Book a ₹499 Introductory Session</Link>
         </div>

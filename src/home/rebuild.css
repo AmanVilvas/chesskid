@@ -112,10 +112,12 @@
 .rb-way { display: flex; flex-direction: column; align-items: flex-start; padding: 32px; border-radius: 34px; text-align: left; }
 .rb-way.is-dark { background: var(--cocoa); color: #FFFDF9; }
 .rb-way.is-light { background: var(--cream); }
-.rb-way-art { position: relative; width: 100%; aspect-ratio: 2.1 / 1; margin-bottom: 22px; border-radius: 22px; overflow: hidden; background: var(--soft); }
+.rb-way-art { position: relative; width: 100%; aspect-ratio: 2 / 1; margin-bottom: 22px; border-radius: 22px; overflow: hidden; background: var(--soft); }
 .rb-way-art > img, .rb-way-art > .fx-art { width: 100%; height: 100%; object-fit: cover; }
 .rb-way-art > img.is-photo { object-position: center 24%; }
 .rb-way-art > img.is-course { object-position: 50% 40%; }
+/* the episode picture carries its title along the top */
+.rb-way-art > img.is-cartoon { object-position: 50% 12%; }
 .rb-way .rb-eyebrow { margin-bottom: 14px; }
 .rb-way.is-dark .rb-eyebrow { color: #FFD66B; }
 .ah-root.rb-page .rb-way h2 { font-size: clamp(27px, 2.8vw, 34px); }
@@ -346,13 +348,14 @@
   /* the four lessons as a two by two grid */
   .rb-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
   .ah-root .rb-lesson { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 14px; border-radius: 18px; }
+  .rb-four li:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .rb-lesson i { width: 46px; height: 46px; }
   .rb-lesson b { font-size: 15.5px; }
 
   /* home */
   .rb-ways { gap: 16px; margin-top: 22px; }
   .rb-way { padding: 18px; border-radius: 26px; }
-  .rb-way-art { aspect-ratio: 2.3 / 1; margin-bottom: 14px; border-radius: 16px; }
+  .rb-way-art { aspect-ratio: 2.25 / 1; margin-bottom: 14px; border-radius: 16px; }
   .rb-short { width: min(300px, 86%); }
   .rb-way .rb-eyebrow { margin-bottom: 8px; }
   .ah-root.rb-page .rb-way h2 { font-size: 25px; }

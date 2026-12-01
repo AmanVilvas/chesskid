@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { INTRO_VIDEOS, youtubeThumb } from '../courses/lessonVideos';
 import { Stats, WhyChess } from './blocks';
 import { BUNDLE, INTRO, PARTS, PLANS, inr } from './data';
 import { BOOK_SESSION, CHAT, HOME_COURSE, NAV, SitePage, TESTIMONIALS } from './site';
@@ -9,7 +10,7 @@ const COMPARE = [
   ['Who teaches', 'You, guided by short parent videos', 'A FIDE-rated coach, live online'],
   ['When', 'Any time, at your pace', 'Twice a week, fixed slots'],
   ['Good for', 'Trying chess at home first', 'Children who learn best with a teacher'],
-  ['Price', `First 4 lessons on us, then ${inr(PARTS[0].std)} for Part 1, or all 30 lessons for ${inr(BUNDLE.std)}`, `${INTRO.fee} Introductory Session, then from ${PLANS.paired.price} a month`],
+  ['Price', `First 5 lessons on us, then ${inr(PARTS[0].std)} for Part 1, or all 30 lessons for ${inr(BUNDLE.std)}`, `${INTRO.fee} Introductory Session, then from ${PLANS.paired.price} a month`],
 ];
 
 export function AcademyHome() {
@@ -24,15 +25,15 @@ export function AcademyHome() {
 
           <div className="rb-ways">
             <article className="rb-way is-dark">
-              <div className="rb-way-art"><img className="is-course" src="/academy/course-at-home.webp" alt="A child watching a chess lesson on a laptop at home" width="1448" height="1086" /></div>
+              <div className="rb-way-art"><img className="is-cartoon" src={youtubeThumb(INTRO_VIDEOS.welcome.id)} alt="Pogo, Fifi and Bunny from the Magical Chess Forest cartoon" width="1280" height="720" /></div>
               <span className="rb-eyebrow">Learn with cartoons</span>
               <h2>Animated Chess Lessons</h2>
               <p>2-minute cartoon lessons you watch together at home, with a worksheet and a mini-game for each.</p>
-              <ul className="rb-pills"><li>First 4 lessons on us</li><li>Full course from {inr(PARTS[0].std)}</li></ul>
+              <ul className="rb-pills"><li>First 5 lessons on us</li><li>Full course from {inr(PARTS[0].std)}</li></ul>
               <Link className="rb-btn rb-btn-gold rb-btn-wide" to={LESSONS}>Watch the lessons</Link>
             </article>
             <article className="rb-way is-light">
-              <div className="rb-way-art"><img className="is-photo" src="/academy/home-hero.jpg" alt="Coach Rathish at a chessboard" /></div>
+              <div className="rb-way-art"><img className="is-course" src="/academy/course-at-home.webp" alt="A child learning chess on a laptop at home" width="1448" height="1086" /></div>
               <span className="rb-eyebrow">Learn with a coach</span>
               <h2>Live online classes</h2>
               <p>A FIDE-rated coach teaches your child online, one-on-one or in a pair. Eight 30-minute classes a month.</p>
