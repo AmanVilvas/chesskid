@@ -105,7 +105,9 @@ export const COLOURS = [['#E2584A', 'Red'], ['#F2A93B', 'Orange'], ['#4F9D69', '
 export const CHECKOUT_MODE = 'demo';
 export const checkoutPath = (part, personalised) => `/checkout?part=${part}&version=${personalised ? 'personalised' : 'standard'}`;
 
-/** The two units shown in the course preview, and the parent videos that go with them. */
+/** The lessons anyone can try on the course preview page. */
+export const DEMO_UNITS = [1, 2, 3, 4, 5, 6];
+/** The units a signed-in parent can open without buying, in the player and Kids view. */
 export const PREVIEW_UNITS = [1, 2];
 // Rathish's own rules video stands in until the unit-specific parent guides are uploaded.
 export const PARENT_VIDEOS = {

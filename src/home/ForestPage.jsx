@@ -8,7 +8,7 @@ import { ActionDock, ParentsAsk, Stats, WhyChess } from './blocks';
 import { BUNDLE, INTRO, PARTS, checkoutPath, inr, listPrice, unitsOfPart, wa } from './data';
 import { LESSONS, LESSON_PARTS } from './forest';
 import { youtubeEmbed, youtubeThumb } from '../courses/lessonVideos';
-import { SitePage } from './site';
+import { PREVIEW, SitePage } from './site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import './homecourse.css';
 import './preview.css';
@@ -183,6 +183,7 @@ export default function ForestPage() {
             })}
           </div>
           <p className="rb-small" style={{ marginTop: 28 }}>After all 30 lessons, message us to book a coach assessment for your child’s certificate.</p>
+          <div className="rb-actions"><Link className="rb-btn rb-btn-line" to={PREVIEW}>Try the first six lessons</Link></div>
         </div>
       </section>
 

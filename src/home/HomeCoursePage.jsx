@@ -413,7 +413,7 @@ export default function HomeCoursePage() {
               </>
             ) : (
               <>
-                <Link className="ah-btn ah-btn-clay" to="/courses/beginner-chess/preview"><Play size={16} fill="currentColor" /> Try 2 units now</Link>
+                <Link className="ah-btn ah-btn-clay" to="/courses/beginner-chess/preview"><Play size={16} fill="currentColor" /> Try 6 lessons now</Link>
                 <a className="ah-btn ah-btn-line" href="#units">Explore the 30 Units</a>
               </>
             )}
@@ -423,7 +423,7 @@ export default function HomeCoursePage() {
               From <AnimatePresence mode="popLayout"><motion.b key={fromPrice} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }}>{inr(fromPrice)}</motion.b></AnimatePresence>
               <span>· one-time payment per part · {personalised ? 'Personalised' : 'Standard'} version</span>
             </p>
-            <p className="hc-login-line">Try two full units first. <a href="#prices">See prices</a></p>
+            <p className="hc-login-line">Try the first six lessons. <a href="#prices">See prices</a></p>
             {!user && <p className="hc-login-line">Already purchased? <Link to="/login" state={{ from: '/parents' }}><UserRound size={14} /> Parent Login</Link></p>}
           </Reveal>
         </div>

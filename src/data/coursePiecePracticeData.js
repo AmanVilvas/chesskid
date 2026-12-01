@@ -4,7 +4,8 @@ export const coursePiecePracticeLessons = extractedLessons.categories.map((categ
   id: category.id,
   originalStageId: category.originalStageId,
   name: category.title,
-  type: category.pieceCode,
+  // The extracted file marks the knight with the king's letter; its boards use N.
+  type: category.id === 'knight' ? 'n' : category.pieceCode,
   color: '#328dd1',
   rule: category.subtitle,
   intro: category.intro,
