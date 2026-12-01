@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CoachFace, ParentsAsk } from './blocks';
+import { ActionDock, CoachFace, ParentsAsk } from './blocks';
 import { COUNTRIES, INTRO, PLANS } from './data';
 import { COACHES, HOME_COURSE, PHONE, SitePage, wa } from './site';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -107,7 +107,7 @@ export default function ProgramsPage() {
       <section className="rb-band rb-cocoa">
         <div className="rb-wrap">
           <h2>What parents tell us</h2>
-          <div className="rb-quotes">
+          <div className="rb-quotes" tabIndex={0} role="group" aria-label="Parent reviews, swipe to read more">
             {QUOTES.map(([quote, who]) => <figure key={who}><blockquote>“{quote}”</blockquote><figcaption>{who}</figcaption></figure>)}
           </div>
         </div>
@@ -162,6 +162,7 @@ export default function ProgramsPage() {
           <p className="rb-small" style={{ marginTop: 26 }}>Rather learn at home with cartoons? <Link className="rb-link" to={`${HOME_COURSE}#lessons`}>Watch the first 4 lessons</Link></p>
         </div>
       </section>
+      <ActionDock target="book" to="#book" label={`Book a session · ${INTRO.fee}`} whatsapp={wa('Hi! I have a question about the live classes.')} />
     </SitePage>
   );
 }

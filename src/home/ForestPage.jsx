@@ -5,7 +5,7 @@ import { kidsFilms } from '../kids/kidsFilms';
 import { kidsWorlds } from '../kids/kidsWorlds';
 import { PuzzlePlay } from '../kids/PuzzlePlay';
 import '../kids/kids.css';
-import { ParentsAsk, Stats, WhyChess } from './blocks';
+import { ActionDock, ParentsAsk, Stats, WhyChess } from './blocks';
 import { CartoonLesson } from './CartoonLesson';
 import { BUNDLE, INTRO, PARTS, checkoutPath, inr, listPrice, unitsOfPart, wa } from './data';
 import { ForestImage } from './ForestArt';
@@ -46,7 +46,7 @@ function Screen({ lesson, playing, onPlay, onChoose }) {
             <p role="status">The video for “{lesson.title}” is coming soon.</p>
             <button type="button" className="rb-btn rb-btn-gold rb-btn-sm" onClick={() => onChoose(1)}>Watch The Rook now</button>
           </>
-        ) : <p>{waiting ? 'Plays here, no sign-up' : film ? 'Animated board preview · no sign-up' : 'Plays here, no sign-up'}</p>}
+        ) : <p>{film ? 'Animated board preview' : 'Plays here'}</p>}
       </div>
     </div>
   );
@@ -92,7 +92,7 @@ export default function ForestPage() {
     <SitePage
       title="Animated Chess Lessons · Ages 4–6"
       className="rb-page fx-page"
-      plain={{ strip: 'The first 4 lessons are on us · Ages 4–6 · No sign-up', stripTo: '#lessons', cta: { to: '#watch', label: 'Watch lessons' } }}
+      plain={{ strip: 'The first 4 lessons are on us · Ages 4–6', stripTo: '#lessons', cta: { to: '#watch', label: 'Watch lessons' } }}
     >
       <section className="rb-watch rb-cocoa" id="watch">
         <div className="rb-wrap rb-watch-grid">
@@ -104,7 +104,7 @@ export default function ForestPage() {
               <button type="button" className="rb-btn rb-btn-gold" onClick={() => choose(0)}><Play size={16} fill="currentColor" /> Watch lesson 1</button>
               <a className="rb-btn rb-btn-ghost" href={WORKSHEETS} target="_blank" rel="noreferrer"><WhatsAppIcon size={19} /> Worksheets on WhatsApp</a>
             </div>
-            <p className="rb-small" style={{ marginTop: 26 }}>Ages 4–6 · You don’t need to know chess · No account to watch</p>
+            <p className="rb-small" style={{ marginTop: 26 }}>Ages 4–6 · You don’t need to know chess</p>
           </div>
           <div className="rb-player" ref={screenRef}>
             <Screen key={lesson.id} lesson={lesson} playing={playing} onPlay={() => setPlaying(true)} onChoose={choose} />
@@ -217,6 +217,7 @@ export default function ForestPage() {
           <ParentsAsk items={FAQS} />
         </div>
       </section>
+      <ActionDock target="watch" to="#watch" label="Watch lessons" whatsapp={QUESTION} />
     </SitePage>
   );
 }

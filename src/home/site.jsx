@@ -212,7 +212,10 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
  */
 export function PlainHeader({ links = [], cta, strip, stripTo }) {
   const { user } = useAuth();
+  const { pathname } = useLocation();
+  const [open, setOpen] = useState(false);
   useScrollOnRoute();
+  useEffect(() => { setOpen(false); }, [pathname]);
   const account = <Link to={user ? '/parents' : '/login'} className={cta ? 'rb-head-login' : 'rb-head-pill'}>{user ? 'My account' : 'Parent login'}</Link>;
   return (
     <>
@@ -233,7 +236,15 @@ export function PlainHeader({ links = [], cta, strip, stripTo }) {
               ? <a className="rb-btn rb-btn-clay rb-btn-sm" href={cta.to}>{cta.label}</a>
               : <Link className="rb-btn rb-btn-clay rb-btn-sm" to={cta.to}>{cta.label}</Link>)}
           </div>
+          <button type="button" className="rb-burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="rb-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
+        {open && (
+          <nav className="rb-menu" id="rb-menu" aria-label="Menu" onClick={() => setOpen(false)}>
+            <Link to="/">Home</Link>
+            {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+            <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
+          </nav>
+        )}
       </header>
     </>
   );

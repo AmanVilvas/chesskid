@@ -423,7 +423,7 @@ export default function HomeCoursePage() {
               From <AnimatePresence mode="popLayout"><motion.b key={fromPrice} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -14, opacity: 0 }}>{inr(fromPrice)}</motion.b></AnimatePresence>
               <span>· one-time payment per part · {personalised ? 'Personalised' : 'Standard'} version</span>
             </p>
-            <p className="hc-login-line">Try two full units first. No account needed. <a href="#prices">See prices</a></p>
+            <p className="hc-login-line">Try two full units first. <a href="#prices">See prices</a></p>
             {!user && <p className="hc-login-line">Already purchased? <Link to="/login" state={{ from: '/parents' }}><UserRound size={14} /> Parent Login</Link></p>}
           </Reveal>
         </div>

@@ -1,4 +1,31 @@
 // Pieces shared by the redesigned pages.
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { WhatsAppIcon } from './WhatsAppIcon';
+
+/**
+ * Phones only: once a reader has scrolled past the opening, the page's main action and WhatsApp
+ * stay within thumb reach. It steps aside while the section it leads to (`target`) is on screen.
+ */
+export function ActionDock({ target, to, label, whatsapp }) {
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const box = document.getElementById(target)?.getBoundingClientRect();
+      const arrived = box && box.top < window.innerHeight * 0.75 && box.bottom > window.innerHeight * 0.35;
+      setOn(window.scrollY > 480 && !arrived);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [target]);
+  return (
+    <div className={`rb-dock ${on ? 'is-on' : ''}`} inert={!on}>
+      {to.startsWith('#') ? <a className="rb-btn rb-btn-clay" href={to}>{label}</a> : <Link className="rb-btn rb-btn-clay" to={to}>{label}</Link>}
+      <a className="rb-dock-chat" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Chat with us on WhatsApp"><WhatsAppIcon size={28} /></a>
+    </div>
+  );
+}
 
 // How far to zoom each coach photo, and where the face is, so the round portraits show faces.
 const FACES = {

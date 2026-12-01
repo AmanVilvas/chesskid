@@ -9,5 +9,9 @@
   .wa-float { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); gap: 8px; }
   .wa-float-label { font-size: 14px; padding: 0 14px; }
   .wa-float-button { width: 54px; height: 54px; }
+  .wa-float.is-compact .wa-float-label { display: none; }
+  .wa-float.is-compact .wa-float-button { width: 50px; height: 50px; }
 }
+/* the phone action bar carries its own WhatsApp button */
+@media (max-width: 760px) { body:has(.rb-dock.is-on) .wa-float { display: none; } }
 @media print { .wa-float { display: none !important; } }

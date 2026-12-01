@@ -16,6 +16,10 @@
 .ah-root .rb-head-pill { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 99px; box-shadow: inset 0 0 0 1.5px var(--soft); font-size: 15px; font-weight: 700; white-space: nowrap; }
 .ah-root .rb-head-pill:hover { box-shadow: inset 0 0 0 1.5px var(--clay); }
 
+.ah-root .rb-burger { display: none; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--soft, #EADBC6); }
+.rb-menu { display: none; }
+.rb-dock { display: none; }
+
 /* ---------------------------------------------------------------- buttons */
 .ah-root .rb-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 12px 30px; border-radius: 99px; font-weight: 700; font-size: 16px; line-height: 1.25; text-align: center; transition: transform .18s, background .18s, box-shadow .18s; }
 .ah-root .rb-btn:hover { transform: translateY(-2px); }
@@ -264,12 +268,6 @@
   .rb-band { padding: 60px 0; }
 }
 @media (max-width: 760px) {
-  .rb-head { position: static; }
-  .rb-head-row { flex-direction: column; align-items: flex-start; justify-content: center; gap: 4px; padding-top: 14px; padding-bottom: 12px; }
-  .rb-head-end { justify-content: flex-start; margin-left: -12px; padding-left: 0; }
-  .rb-head nav { width: 100%; }
-  .rb-head-pill { margin-left: 12px; }
-  .rb-head-end > .rb-btn-sm { margin-left: 4px; }
   .rb-ways, .rb-prices, .rb-plans, .rb-two { grid-template-columns: minmax(0, 1fr); }
   .rb-film .hc-cartoon { grid-template-columns: minmax(0, 1fr); }
   /* the comparison table becomes one block per question, with both answers named */
@@ -283,10 +281,9 @@
 }
 @media (max-width: 560px) {
   .rb-wrap { padding: 0 20px; }
-  .rb-four, .rb-coaches, .rb-team, .rb-foot-grid, .rb-parts ol { grid-template-columns: minmax(0, 1fr); }
-  .rb-stats.is-spread { grid-template-columns: minmax(0, 1fr); }
-  .rb-way, .rb-price, .rb-plan, .rb-form, .rb-two > div { padding: 26px 22px; }
-  .rb-card, .rb-quote, .rb-quotes figure { padding: 24px 22px; }
+  .rb-team, .rb-parts ol { grid-template-columns: minmax(0, 1fr); }
+  .rb-two > div { padding: 22px; }
+  .rb-quotes figure { padding: 22px 20px; }
   .rb-screen.is-film { min-height: 0; }
   .rb-film { padding: 14px; }
   .ah-root .rb-play { width: 76px; height: 76px; }
@@ -296,4 +293,128 @@
   .rb-faq summary { padding: 14px 18px; font-size: 16px; }
   .rb-faq details p { padding: 0 18px 18px 40px; }
   .rb-game { padding: 14px; }
+}
+
+/* ---------------------------------------------------------------- phones */
+@media (max-width: 760px) {
+  .rb-strip { padding-top: 7px; padding-bottom: 7px; font-size: 11px; }
+  .rb-head-row { min-height: 62px; }
+  .rb-head .ah-logo { font-size: 18px; }
+  .rb-head-end { display: none; }
+  .ah-root .rb-burger { display: grid; }
+  .rb-menu { position: absolute; left: 0; right: 0; top: 100%; display: grid; padding: 6px 20px 18px; background: #FFFDF9; box-shadow: 0 22px 30px -22px rgba(43, 30, 24, .45); }
+  .ah-root .rb-menu a { display: flex; align-items: center; min-height: 52px; border-bottom: 1px solid rgba(43, 30, 24, .08); font-size: 17px; font-weight: 600; }
+  .ah-root .rb-menu a:last-child { border-bottom: 0; color: var(--clay); }
+  .ah-root .rb-menu a.active { color: var(--clay); }
+  .ah-root section[id] { scroll-margin-top: 72px; }
+
+  .rb-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: flex; align-items: center; gap: 10px; padding: 10px 14px max(10px, env(safe-area-inset-bottom)); background: rgba(255, 253, 249, .96); box-shadow: 0 -12px 28px -18px rgba(43, 30, 24, .55); transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility 0s .25s; }
+  .rb-dock.is-on { transform: none; visibility: visible; transition: transform .25s; }
+  .ah-root .rb-dock .rb-btn { flex: 1; min-height: 52px; padding-left: 16px; padding-right: 16px; }
+  .ah-root .rb-dock-chat { display: grid; flex: none; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #25D366; color: #fff; }
+
+  .rb-band, .rb-coach-band { padding: 44px 0; }
+  .rb-watch, .rb-live-hero { padding: 30px 0 44px; }
+  .rb-home-hero { padding: 22px 0 44px; }
+  .rb-about-hero { padding: 40px 0 48px; }
+  .ah-root.rb-page h1 { font-size: clamp(34px, 10vw, 46px); }
+  .ah-root.rb-page .rb-about-hero h1 { font-size: clamp(36px, 10.4vw, 50px); }
+  .ah-root.rb-page h2 { font-size: clamp(27px, 7.4vw, 34px); }
+  .rb-eyebrow { margin-bottom: 8px; }
+  .rb-lead { margin-top: 12px !important; font-size: 16.5px; line-height: 1.55; }
+  .rb-tag { margin-bottom: 14px; }
+  .rb-actions { flex-direction: column; align-items: stretch; gap: 12px; margin-top: 20px; }
+  .rb-actions .rb-small { text-align: center; }
+  .rb-watch .rb-small { margin-top: 16px !important; }
+  .rb-watch-grid { gap: 26px; }
+  .rb-player > p { margin-top: 12px !important; }
+  .rb-three { gap: 14px; margin-top: 22px; }
+
+  /* numbered steps sit beside their text */
+  .rb-steps { gap: 22px; }
+  .rb-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: start; }
+  .rb-steps li b { grid-row: 1 / span 3; font-size: 40px; }
+  .rb-steps li > :not(b) { grid-column: 2; justify-self: start; }
+  .rb-steps li h3 { margin-top: 4px !important; }
+  .rb-steps li p { margin-top: 6px !important; }
+  .rb-sub.rb-after { margin-top: 26px !important; }
+
+  /* the four lessons as a two by two grid */
+  .rb-four { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .ah-root .rb-lesson { flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px 14px; border-radius: 18px; }
+  .rb-lesson i { width: 46px; height: 46px; }
+  .rb-lesson b { font-size: 15.5px; }
+
+  /* home */
+  .rb-ways { gap: 16px; margin-top: 22px; }
+  .rb-way { padding: 18px; border-radius: 26px; }
+  .rb-way-art { aspect-ratio: 2.7 / 1; margin-bottom: 14px; border-radius: 16px; }
+  .rb-way .rb-eyebrow { margin-bottom: 8px; }
+  .ah-root.rb-page .rb-way h2 { font-size: 25px; }
+  .rb-way > p { margin-top: 8px !important; font-size: 15px; line-height: 1.5; }
+  .rb-pills { gap: 8px; margin: 12px 0 14px; }
+  .rb-pills li { padding: 7px 12px; font-size: 13px; }
+
+  .rb-stats { gap: 16px 28px; margin-top: 28px; }
+  .rb-stats li b { font-size: 29px; }
+  .rb-stats.is-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin: 0; }
+
+  /* the comparison: both answers side by side under each question */
+  .rb-table { margin-top: 22px; font-size: 14px; }
+  .rb-table tbody tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rb-table tbody th { grid-column: 1 / -1; padding: 10px 16px; }
+  .rb-table td { padding: 12px 16px; border-bottom: 0; }
+  .rb-table td + td { border-left: 1px solid var(--edge); }
+  .rb-table td::before { font-size: 11px; color: var(--clay); }
+
+  .rb-card { padding: 18px 20px; border-radius: 18px; }
+  .rb-card p { margin-top: 4px !important; }
+  .rb-quote { margin-top: 18px !important; padding: 20px; }
+  .rb-quote.is-big blockquote { font-size: 20px; }
+  .rb-quote blockquote { font-size: 17px; }
+
+  /* parent reviews swipe sideways */
+  .rb-quotes { display: flex; gap: 12px; margin: 22px -20px 0; padding: 0 20px 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .rb-quotes::-webkit-scrollbar { display: none; }
+  .rb-quotes figure { flex: 0 0 84%; scroll-snap-align: start; }
+
+  .rb-prices, .rb-plans, .rb-two { gap: 14px; margin-top: 24px; }
+  .rb-price { gap: 8px; padding: 22px; border-radius: 22px; }
+  .rb-price strong { font-size: 42px; }
+  .rb-plan { padding: 20px 22px; border-radius: 22px; }
+  .rb-plan .rb-eyebrow { margin-bottom: 8px; }
+  .rb-plan strong { margin-top: 6px; font-size: 38px; }
+  .rb-pay-row { margin-top: 24px; }
+  .rb-pay-row .rb-btn { width: 100%; }
+  .rb-parts { gap: 12px; margin-top: 22px; }
+
+  .rb-book, .rb-mission { gap: 30px; }
+  .rb-numbered { gap: 12px; margin-top: 18px; }
+  .rb-numbered li { gap: 14px; font-size: 15.5px; }
+  .rb-numbered li b { width: 34px; height: 34px; }
+  .rb-numbered li span { padding-top: 4px; }
+  .rb-form { gap: 16px; padding: 22px 18px; }
+  .rb-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+
+  .rb-coaches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .rb-coaches li { flex-direction: column; gap: 10px; padding: 16px 10px; text-align: center; font-size: 15px; }
+  .rb-team { gap: 12px; margin-top: 22px; }
+  .rb-team li { gap: 16px; padding: 18px; }
+  .rb-team .rb-face { width: 60px; height: 60px; }
+
+  .rb-faq { gap: 10px; margin-top: 20px; }
+
+  /* footer: the two link lists share a row */
+  .rb-foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-top: 40px; padding-bottom: 28px; }
+  .rb-foot-grid > div:first-child, .rb-foot-grid > div:last-child { grid-column: 1 / -1; }
+  .ah-root .rb-foot-grid > div:not(:first-child) a { line-height: 1.35; font-size: 14.5px; }
+  .rb-foot-base p { column-gap: 18px; }
+}
+@media (max-width: 360px) {
+  /* keep the home page's first button clear of the help bubble */
+  .rb-way-art { aspect-ratio: 3.8 / 1; }
+  .ah-root.rb-page .rb-way h2 { font-size: 21px; }
+  .rb-lesson b { font-size: 14.5px; }
+  .rb-table tbody tr { grid-template-columns: minmax(0, 1fr); }
+  .rb-table td + td { border-left: 0; border-top: 1px solid var(--edge); }
 }

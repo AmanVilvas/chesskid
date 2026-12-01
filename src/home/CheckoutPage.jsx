@@ -194,7 +194,7 @@ export default function CheckoutPage() {
             <Reveal><h2 style={{ fontSize: 30, marginBottom: 16 }}>Questions before you unlock?</h2></Reveal>
             <Faq items={[
               ['What do I get?', 'Every unit has a parent guide video, an animated lesson, a puzzle sheet and a printable worksheet. Parts are packages of ten units.'],
-              ['Can I try before I buy?', 'Yes. The course preview has two full units to try, with no account or payment needed.'],
+              ['Can I try before I buy?', 'Yes. The course preview has two full units to try before you pay.'],
               ['Can I ask a person first?', 'Of course. Message us on WhatsApp and we will help you choose where to begin.'],
             ]} />
             <p style={{ marginTop: 16 }}><Link className="ah-link" to="/courses/beginner-chess/preview">Open the course preview <ArrowRight size={14} /></Link> · <a className="ah-link" href={wa('Hi! I have a question about the Home Course.')} target="_blank" rel="noreferrer"><WhatsAppIcon size={16} /> Message us</a></p>
