@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Stats, WhyChess } from './blocks';
 import { BUNDLE, INTRO, PARTS, PLANS, inr } from './data';
-import { ForestImage, ForestScene } from './ForestArt';
 import { BOOK_SESSION, CHAT, HOME_COURSE, NAV, SitePage, TESTIMONIALS } from './site';
-import './forest.css';
 
 const LESSONS = `${HOME_COURSE}#lessons`;
 
@@ -26,7 +24,7 @@ export function AcademyHome() {
 
           <div className="rb-ways">
             <article className="rb-way is-dark">
-              <div className="rb-way-art"><ForestImage name="hero" alt="Pogo, Fifi and Bunny on the forest board"><ForestScene /></ForestImage></div>
+              <div className="rb-way-art"><img className="is-course" src="/academy/course-at-home.webp" alt="A child watching a chess lesson on a laptop at home" width="1448" height="1086" /></div>
               <span className="rb-eyebrow">Learn with cartoons</span>
               <h2>Animated Chess Lessons</h2>
               <p>2-minute cartoon lessons you watch together at home, with a worksheet and a mini-game for each.</p>

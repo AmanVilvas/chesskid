@@ -1,15 +1,12 @@
 // The four opening lessons on the cartoon lessons page (/home-course).
-//
-// Adding artwork: drop files into src/assets/forest/ (welcome.jpg, u1.jpg, intro2.jpg, u2.jpg,
-// hero.jpg) and they appear on the next build.
-// Adding a video: set `youtube` (a video id) or `file` (for public/forest/u1.mp4 use
-// '/forest/u1.mp4') below. Until then a lesson with a `unit` plays that unit's board animation.
+// Video ids live in src/courses/lessonVideos.js.
+import { INTRO_VIDEOS, UNIT_VIDEOS } from '../courses/lessonVideos';
 
 export const LESSONS = [
-  { id: 'welcome', image: 'welcome', title: 'Welcome, Explorer', length: '1:25', youtube: null, file: null, unit: null },
-  { id: 'u1', image: 'u1', title: 'The Rook', length: '1:45', youtube: null, file: null, unit: 1 },
-  { id: 'intro2', image: 'intro2', title: 'Who Muddled the Board?', length: null, youtube: null, file: null, unit: null },
-  { id: 'u2', image: 'u2', title: 'The Bishops', length: null, youtube: null, file: null, unit: 2 },
+  { id: 'welcome', title: 'Welcome, Explorer', length: '1:25', youtube: INTRO_VIDEOS.welcome.id },
+  { id: 'u1', title: 'The Rook', length: '1:45', youtube: UNIT_VIDEOS[1].id },
+  { id: 'intro2', title: 'Who Muddled the Board?', length: '1:12', youtube: INTRO_VIDEOS.muddle.id },
+  { id: 'u2', title: 'The Bishops', length: '1:48', youtube: UNIT_VIDEOS[2].id },
 ];
 
 /** The three Home Course parts, described as on the lessons page. */

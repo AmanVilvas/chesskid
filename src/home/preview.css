@@ -46,6 +46,7 @@
 .pv-play-nav { display: flex; gap: 8px; }
 .pv-play-nav button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--cream); font-weight: 800; }
 .pv-play-nav button.is-on { background: var(--clay); color: #fff; }
+.pv-lesson .pg-video { aspect-ratio: 16 / 9; }
 .pv-embed.kids-root { min-height: 0; background: transparent; border-radius: 22px; overflow: hidden; }
 .pv-embed .kg-stage { padding: 0; }
 .pv-embed-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 14px; padding: 14px 16px; border-radius: 18px; background: var(--cream); }

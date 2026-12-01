@@ -11,6 +11,7 @@ import { useAuth } from '../components/AuthContext';
 import { kidsWorlds } from '../kids/kidsWorlds';
 import { Character } from '../kids/Characters';
 import './parent.css';
+import { unitVideo } from '../courses/lessonVideos';
 
 // Parents see the instructor video and the practice puzzles for each unit (no worksheets).
 const OUTLINE_TYPES = new Set(['video', 'game']);
@@ -193,8 +194,10 @@ export function ParentPlayer({ initialUnitId = 1, initialLectureId = null, onBac
           onEnded={() => { setVideoEnded(true); if (isVideoLecture) completeLecture(activeLectureId); }} />
       ) : (
         <iframe
-          key={`${YOUTUBE_VIDEO_ID}-${activeUnitId}-${activeLectureId}`}
-          src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?start=${YOUTUBE_START_SEC}&rel=0&modestbranding=1&color=white`}
+          key={`${activeUnitId}-${activeLectureId}`}
+          src={unitVideo(activeUnitId)
+            ? `https://www.youtube.com/embed/${unitVideo(activeUnitId).id}?rel=0&modestbranding=1&color=white`
+            : `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?start=${YOUTUBE_START_SEC}&rel=0&modestbranding=1&color=white`}
           title={activeLecture.title || 'Chess lesson'}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen

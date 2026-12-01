@@ -6,6 +6,8 @@ import { PipBubble } from './Pip';
 import { FeedbackTitle } from './LessonShell';
 import { kidsFilms } from './kidsFilms';
 import { speak, stopSpeaking } from './kidsAudio';
+import { unitVideo, youtubeEmbed } from '../courses/lessonVideos';
+import { useYouTubeEnd } from './useYouTubeEnd';
 
 const toPieces = (scene) => scene.pieces.map((piece) => ({ id: piece.id, color: piece.p[0], type: piece.p[1].toLowerCase(), sq: piece.sq }));
 const sceneMs = (scene) => Math.max(2600, scene.caption.length * 58);
@@ -23,6 +25,8 @@ export function LessonFilm({ world, voice, onFinished, mediaUrl = null, alreadyW
   const [finished, setFinished] = useState(false);
   const finishedOnce = useRef(false);
   const scene = scenes[index];
+  // An uploaded file wins; otherwise the unit's YouTube episode; otherwise the board cartoon.
+  const youtube = mediaUrl ? null : unitVideo(world.id);
 
   const finish = () => {
     setPlaying(false);
@@ -31,7 +35,7 @@ export function LessonFilm({ world, voice, onFinished, mediaUrl = null, alreadyW
   };
 
   useEffect(() => {
-    if (!playing || mediaUrl) return undefined;
+    if (!playing || mediaUrl || youtube) return undefined;
     let cancelled = false;
     const duration = sceneMs(scene);
     const wait = new Promise((resolve) => { window.setTimeout(resolve, duration); });
@@ -45,11 +49,12 @@ export function LessonFilm({ world, voice, onFinished, mediaUrl = null, alreadyW
   }, [playing, index, voice]);
 
   useEffect(() => () => stopSpeaking(), []);
+  const { frameRef, onFrameLoad, canConfirm } = useYouTubeEnd(youtube, finish);
 
   const play = () => { if (finished) { setIndex(0); setFinished(false); } setStarted(true); setPlaying(true); };
   const pause = () => { setPlaying(false); stopSpeaking(); };
 
-  const caption = !started ? `Hi! I'm here to show you ${world.lessonTitle.replace(/^Meet the /i, 'the ').replace(/!$/, '')}. Press play!` : finished ? 'Great watching! Ready to play?' : scene.caption;
+  const caption = youtube && !finished ? 'Press play and watch with me!' : !started ? `Hi! I'm here to show you ${world.lessonTitle.replace(/^Meet the /i, 'the ').replace(/!$/, '')}. Press play!` : finished ? 'Great watching! Ready to play?' : scene.caption;
 
   const body = (
     <div className="kv-stage">
@@ -57,6 +62,9 @@ export function LessonFilm({ world, voice, onFinished, mediaUrl = null, alreadyW
       <div className="kv-screen">
         {mediaUrl ? (
           <video src={mediaUrl} controls playsInline preload="metadata" onEnded={finish} onPlay={() => setStarted(true)} title={`${world.title} lesson video`} />
+        ) : youtube ? (
+          // sandboxed without pop-ups, so a child cannot tap through to YouTube
+          <iframe ref={frameRef} onLoad={onFrameLoad} className="kv-frame" src={youtubeEmbed(youtube.id, '&enablejsapi=1&modestbranding=1')} title={`${world.title} lesson video`} sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" allowFullScreen />
         ) : (
           <>
             <div className="kv-board">
@@ -93,7 +101,8 @@ export function LessonFilm({ world, voice, onFinished, mediaUrl = null, alreadyW
   ) : (
     <>
       <div className="ks-footer-left">
-        {!mediaUrl && (playing
+        {youtube && canConfirm && !alreadyWatched && <button type="button" className="kid-btn kid-btn-ghost" onClick={finish}><Check size={22} strokeWidth={3.4} /> I watched it</button>}
+        {!mediaUrl && !youtube && (playing
           ? <button type="button" className="kid-btn kid-btn-ghost" onClick={pause}><Pause size={22} fill="currentColor" /> Pause</button>
           : <button type="button" className="kid-btn kid-btn-ghost" onClick={play}>{alreadyWatched && !started ? <RotateCcw size={22} /> : <Play size={22} fill="currentColor" />} {started ? 'Play' : alreadyWatched ? 'Watch again' : 'Watch'}</button>)}
       </div>

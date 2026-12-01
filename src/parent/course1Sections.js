@@ -1,4 +1,5 @@
 import { udemySections } from '../data/udemyCourseData';
+import { unitVideo } from '../courses/lessonVideos';
 import { BASICS_LESSONS, BASICS_UNIT_ID, COURSE1_DAYS, dayOfUnit } from '../courses/beginnerSyllabus';
 
 const PIECE_NAME = { 1: 'Rook', 2: 'Bishop', 3: 'Queen', 4: 'King', 5: 'Pawn', 6: 'Knight' };
@@ -8,7 +9,8 @@ export const course1Sections = [
   ...COURSE1_DAYS.map((id) => {
     const section = udemySections.find((s) => s.id === id);
     const day = dayOfUnit(id);
-    return { ...section, day, label: `Day ${day}`, piece: PIECE_NAME[id], heading: `Day ${day}: ${PIECE_NAME[id]}` };
+    const lectures = unitVideo(id) ? section.lectures.map((lecture) => (lecture.type === 'video' ? { ...lecture, duration: '2 minutes' } : lecture)) : section.lectures;
+    return { ...section, lectures, day, label: `Day ${day}`, piece: PIECE_NAME[id], heading: `Day ${day}: ${PIECE_NAME[id]}` };
   }),
   {
     id: BASICS_UNIT_ID,

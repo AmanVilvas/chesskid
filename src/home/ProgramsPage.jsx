@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ActionDock, CoachFace, ParentsAsk } from './blocks';
 import { COUNTRIES, INTRO, PLANS } from './data';
-import { COACHES, HOME_COURSE, PHONE, SitePage, wa } from './site';
+import { COACHES, HOME_COURSE, PHONE, SitePage, VideoFacade, wa } from './site';
+import { PARENTS_VIDEO, shortThumb } from '../courses/lessonVideos';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
 const AGES = ['4 years', '5 years', '6 years', 'Other'];
@@ -90,7 +91,9 @@ export default function ProgramsPage() {
               <span className="rb-small">30 minutes · one coach, one child</span>
             </div>
           </div>
-          <img className="rb-live-photo" src="/academy/home-hero.jpg" alt="Coach Rathish at a chessboard" />
+          <div className="rb-short">
+            <VideoFacade id={PARENTS_VIDEO} title="A parent and child talk about their chess classes" poster={shortThumb(PARENTS_VIDEO)} caption="Hear from a parent and child" />
+          </div>
         </div>
       </section>
 

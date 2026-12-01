@@ -1,20 +1,17 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Play } from 'lucide-react';
-import { kidsFilms } from '../kids/kidsFilms';
 import { kidsWorlds } from '../kids/kidsWorlds';
 import { PuzzlePlay } from '../kids/PuzzlePlay';
 import '../kids/kids.css';
 import { ActionDock, ParentsAsk, Stats, WhyChess } from './blocks';
-import { CartoonLesson } from './CartoonLesson';
 import { BUNDLE, INTRO, PARTS, checkoutPath, inr, listPrice, unitsOfPart, wa } from './data';
-import { ForestImage } from './ForestArt';
 import { LESSONS, LESSON_PARTS } from './forest';
+import { youtubeEmbed, youtubeThumb } from '../courses/lessonVideos';
 import { SitePage } from './site';
 import { WhatsAppIcon } from './WhatsAppIcon';
 import './homecourse.css';
 import './preview.css';
-import './forest.css';
 
 const WORKSHEETS = wa('Hi! Please send me the lesson worksheets. My child’s age is: ');
 const QUESTION = wa('Hi! I have a question about the Animated Chess Lessons.');
@@ -29,25 +26,13 @@ const FAQS = [
   ['We live outside India. Can we join?', 'Yes. You can watch from anywhere. Message us on WhatsApp for the price in your country.'],
 ];
 
-function Screen({ lesson, playing, onPlay, onChoose }) {
-  const hasVideo = Boolean(lesson.youtube || lesson.file);
-  const film = !hasVideo && lesson.unit ? kidsFilms[lesson.unit] : null;
-  if (playing && lesson.file) return <div className="rb-screen"><video className="rb-screen-media" src={lesson.file} title={lesson.title} controls autoPlay playsInline /></div>;
-  if (playing && lesson.youtube) return <div className="rb-screen"><iframe className="rb-screen-media" src={`https://www.youtube-nocookie.com/embed/${lesson.youtube}?autoplay=1&rel=0`} title={lesson.title} allow="autoplay; encrypted-media; picture-in-picture" allowFullScreen /></div>;
-  if (playing && film) return <div className="rb-screen is-film"><div className="rb-film"><CartoonLesson film={film} label={`${lesson.title} animated board preview`} /></div></div>;
-  const waiting = !hasVideo && !film;
+/** The lesson's own YouTube picture until it is played. */
+function Screen({ lesson, playing, onPlay }) {
+  if (playing) return <div className="rb-screen"><iframe className="rb-screen-media" src={youtubeEmbed(lesson.youtube, '&autoplay=1')} title={lesson.title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen /></div>;
   return (
     <div className="rb-screen">
-      <ForestImage name={lesson.image} />
-      <div className="rb-screen-inner">
-        <button type="button" className="rb-play" onClick={onPlay} aria-label={`Play ${lesson.title}`}><Play size={34} fill="currentColor" /></button>
-        {playing && waiting ? (
-          <>
-            <p role="status">The video for “{lesson.title}” is coming soon.</p>
-            <button type="button" className="rb-btn rb-btn-gold rb-btn-sm" onClick={() => onChoose(1)}>Watch The Rook now</button>
-          </>
-        ) : <p>{film ? 'Animated board preview' : 'Plays here'}</p>}
-      </div>
+      <img className="rb-screen-media" src={youtubeThumb(lesson.youtube)} alt="" />
+      <button type="button" className="rb-play is-over" onClick={onPlay} aria-label={`Play ${lesson.title}`}><Play size={34} fill="currentColor" /></button>
     </div>
   );
 }
@@ -91,7 +76,7 @@ export default function ForestPage() {
   return (
     <SitePage
       title="Animated Chess Lessons · Ages 4–6"
-      className="rb-page fx-page"
+      className="rb-page"
       plain={{ strip: 'The first 4 lessons are on us · Ages 4–6', stripTo: '#lessons', cta: { to: '#watch', label: 'Watch lessons' } }}
     >
       <section className="rb-watch rb-cocoa" id="watch">
@@ -107,7 +92,7 @@ export default function ForestPage() {
             <p className="rb-small" style={{ marginTop: 26 }}>Ages 4–6 · You don’t need to know chess</p>
           </div>
           <div className="rb-player" ref={screenRef}>
-            <Screen key={lesson.id} lesson={lesson} playing={playing} onPlay={() => setPlaying(true)} onChoose={choose} />
+            <Screen key={lesson.id} lesson={lesson} playing={playing} onPlay={() => setPlaying(true)} />
             <p aria-live="polite">Lesson {active + 1} · {lesson.title}{lesson.length ? ` · ${lesson.length}` : ''}</p>
           </div>
         </div>

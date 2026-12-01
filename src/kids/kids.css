@@ -273,6 +273,7 @@
 .kv-stage > .pip-bubble-wrap { width: min(100%, 860px); }
 .kv-screen { position: relative; display: grid; place-items: center; width: min(100%, 860px); aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; background: radial-gradient(120% 120% at 50% 0%, color-mix(in srgb, var(--c) 30%, #fff) 0%, var(--c) 100%); box-shadow: 0 6px 0 var(--d); }
 .kv-screen video { width: 100%; height: 100%; background: #000; object-fit: contain; }
+.kv-frame { width: 100%; height: 100%; border: 0; background: #000; }
 .kv-board { height: 86%; aspect-ratio: 1; }
 .kv-board .kb-frame { padding: 8px; }
 .kv-tag { position: absolute; left: 14px; top: 14px; padding: 6px 12px; border-radius: 99px; background: rgba(255, 255, 255, .9); color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }

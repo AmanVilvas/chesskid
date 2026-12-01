@@ -23,6 +23,8 @@
 .pg-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .pg-video-cover { position: absolute; inset: 0; display: grid; place-items: center; background-size: cover; background-position: center; }
 .pg-video-cover::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(43, 30, 24, .6), rgba(43, 30, 24, .05) 60%); }
+.pg-video-cover .ah-play { position: relative; z-index: 1; display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: #FFD66B; color: #2B1E18; box-shadow: 0 0 0 10px rgba(255, 214, 107, .3), 0 16px 30px -10px rgba(0, 0, 0, .55); transition: transform .18s; }
+.pg-video-cover .ah-play svg { margin-left: 4px; }
 .pg-video-cover:hover .ah-play { transform: scale(1.1); }
 .pg-video-cap { position: absolute; left: 20px; bottom: 16px; z-index: 1; color: var(--paper); font-size: 15px; font-weight: 600; }
 

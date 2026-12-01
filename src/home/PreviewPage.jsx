@@ -3,12 +3,11 @@ import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Check, Clapperboard, Lock, Play, Printer, Puzzle, ScrollText } from 'lucide-react';
 import { Character } from '../kids/Characters';
-import { kidsFilms } from '../kids/kidsFilms';
 import { kidsWorlds } from '../kids/kidsWorlds';
 import { PuzzlePlay } from '../kids/PuzzlePlay';
 import { WorksheetSheet } from '../kids/Worksheet';
 import '../kids/kids.css';
-import { CartoonLesson } from './CartoonLesson';
+import { unitVideo, youtubeThumb } from '../courses/lessonVideos';
 import { PuzzleSheet } from './PuzzleSheet';
 import { BUNDLE, CHECKOUT_MODE, PARENT_VIDEOS, PARTS, PREVIEW_UNITS, UNITS, checkoutPath, inr } from './data';
 import { BEGINNER_CHESS, EASE, Reveal, SitePage, VideoFacade, wa } from './site';
@@ -68,7 +67,10 @@ function Viewer({ item }) {
     const v = PARENT_VIDEOS[unit];
     return <div className="pv-video"><VideoFacade id={v.id} start={v.start} title={`${v.caption}, parent guide`} caption={`Play: ${v.caption}`} /><p className="pv-note">Two minutes before the lesson: what to teach, how to say it, and the mistakes kids usually make.</p></div>;
   }
-  if (kind.id === 'cartoon') return <CartoonLesson film={kidsFilms[unit]} label={`${unitTitle(unit)} animated lesson`} />;
+  if (kind.id === 'cartoon') {
+    const video = unitVideo(unit);
+    return <div className="pv-lesson"><VideoFacade key={video.id} id={video.id} title={`${unitTitle(unit)} animated lesson`} poster={youtubeThumb(video.id)} /></div>;
+  }
   if (kind.id === 'puzzles') return <PuzzleViewer world={world} />;
   return (
     <div className="pv-printable">

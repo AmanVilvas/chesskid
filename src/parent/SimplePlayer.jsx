@@ -14,6 +14,7 @@ import { course1Sections } from './course1Sections';
 import '../kids/kids.css';
 import './simple-font.css';
 import './simple.css';
+import { unitVideo } from '../courses/lessonVideos';
 
 // The existing fallback video while the unit-specific recordings are being uploaded.
 const YOUTUBE_VIDEO_ID = 'hiopZjoYfMA';
@@ -156,7 +157,7 @@ export function SimplePlayer({ initialUnitId = 1, initialLectureId = null, onAdv
             ) : mediaAvailable ? (
               <video key={active.id} src={`/api/lessons/${encodeURIComponent(active.id)}/video`} title={active.lecture.title} controls playsInline preload="metadata" onEnded={() => setComplete(active.id, true)} />
             ) : (
-              <iframe key={active.id} src={`https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?start=${YOUTUBE_START_SEC}&rel=0&modestbranding=1`} title={active.lecture.title}
+              <iframe key={active.id} src={unitVideo(active.section.id) ? `https://www.youtube.com/embed/${unitVideo(active.section.id).id}?rel=0&modestbranding=1` : `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?start=${YOUTUBE_START_SEC}&rel=0&modestbranding=1`} title={active.lecture.title}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowFullScreen />
             )}
           </div>
