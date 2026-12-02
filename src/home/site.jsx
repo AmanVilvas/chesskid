@@ -146,6 +146,8 @@ export function CtaBand({ title = <>Meet your child’s coach in an <em classNam
 }
 
 /* ---------------------------------------------------------------- header + footer */
+export const MEMORY_GAME = '/memory-game';
+
 export const NAV = [
   [HOME_COURSE, 'Cartoon lessons'],
   ['/programs', 'Live classes'],
@@ -276,6 +278,7 @@ export function SiteFooter() {
           <Link to="/about">About us</Link>
           <Link to="/about#coaches">Our coaches</Link>
           <Link to="/little-wins">Little Wins</Link>
+          <Link to={MEMORY_GAME}>Number Memory game</Link>
           <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
         </div>
         <div>

@@ -17,6 +17,7 @@ const KidsCrewPage = lazy(() => import('./kids/KidsCrewPage'));
 // Academy pages, also loaded on demand.
 const LittleWinsPage = lazy(() => import('./home/LittleWinsPage'));
 const AboutPage = lazy(() => import('./home/AboutPage'));
+const MemoryGamePage = lazy(() => import('./home/MemoryGamePage'));
 const ProgramsPage = lazy(() => import('./home/ProgramsPage'));
 const BookPage = lazy(() => import('./home/BookPage'));
 const HomeCoursePage = lazy(() => import('./home/HomeCoursePage'));
@@ -65,6 +66,7 @@ export default function App() {
       <Route path="/programs" element={<Suspense fallback={<PageFallback />}><ProgramsPage /></Suspense>} />
       <Route path="/little-wins" element={<Suspense fallback={<PageFallback />}><LittleWinsPage /></Suspense>} />
       <Route path="/about" element={<Suspense fallback={<PageFallback />}><AboutPage /></Suspense>} />
+      <Route path="/memory-game" element={<Suspense fallback={<PageFallback />}><MemoryGamePage /></Suspense>} />
       <Route path="/book" element={<Suspense fallback={<PageFallback />}><BookPage /></Suspense>} />
       {[['privacy', '/privacy'], ['terms', '/terms'], ['refund', '/refund-policy']].map(([kind, path]) => (
         <Route key={kind} path={path} element={<Suspense fallback={<PageFallback />}><PolicyPage key={kind} kind={kind} /></Suspense>} />

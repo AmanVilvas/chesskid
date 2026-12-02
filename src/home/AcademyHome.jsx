@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom';
 import { INTRO_VIDEOS, youtubeThumb } from '../courses/lessonVideos';
 import { Stats, WhyChess } from './blocks';
 import { BUNDLE, INTRO, PARTS, PLANS, inr } from './data';
-import { BOOK_SESSION, CHAT, HOME_COURSE, NAV, SitePage, TESTIMONIALS } from './site';
+import { BOOK_SESSION, CHAT, HOME_COURSE, MEMORY_GAME, NAV, SitePage, TESTIMONIALS } from './site';
+import './memory-game.css';
 
 const LESSONS = `${HOME_COURSE}#lessons`;
 
@@ -19,8 +20,8 @@ export function AcademyHome() {
     <SitePage fullTitle="The Thinking Academy | Chess for kids aged 4 to 6" className="rb-page" plain={{ links: NAV }}>
       <section className="rb-home-hero">
         <div className="rb-wrap rb-centre">
-          <span className="rb-eyebrow">Chess for kids aged 4 to 6</span>
-          <h1>Raising kids who <em>think for themselves.</em></h1>
+          <span className="rb-eyebrow">Chess for young minds</span>
+          <h1>Raising smart, confident <em>thinkers</em> from ages 4 to 6.</h1>
           <p className="rb-lead">In a world of instant answers, chess teaches your child to pause, look and decide. Learn with cartoons or with a coach.</p>
 
           <div className="rb-ways">
@@ -62,6 +63,20 @@ export function AcademyHome() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section className="rb-band" style={{ paddingTop: 0 }} aria-label="Number Memory game">
+        <div className="rb-wrap rb-narrow">
+          <div className="mg-promo">
+            <div>
+              <span className="rb-eyebrow">Brain game · Open to everyone</span>
+              <h2>Play Number Memory</h2>
+              <p>See a number, remember it, tap it back. A 2-minute game for focus and memory you can play with your child right now.</p>
+              <Link className="rb-btn rb-btn-clay" style={{ marginTop: 18 }} to={MEMORY_GAME}>Play the game</Link>
+            </div>
+            <div className="mg-promo-art" aria-hidden="true">4 · 8 · 2</div>
+          </div>
         </div>
       </section>
 
