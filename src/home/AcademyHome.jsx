@@ -2,8 +2,7 @@ import { Link } from 'react-router-dom';
 import { INTRO_VIDEOS, youtubeThumb } from '../courses/lessonVideos';
 import { Stats, WhyChess } from './blocks';
 import { BUNDLE, INTRO, PARTS, PLANS, inr } from './data';
-import { BOOK_SESSION, CHAT, HOME_COURSE, MEMORY_GAME, NAV, SitePage, TESTIMONIALS } from './site';
-import './memory-game.css';
+import { BOOK_SESSION, CHAT, HOME_COURSE, NAV, THINKING_LAB, SitePage, TESTIMONIALS } from './site';
 
 const LESSONS = `${HOME_COURSE}#lessons`;
 
@@ -66,19 +65,9 @@ export function AcademyHome() {
         </div>
       </section>
 
-      <section className="rb-band" style={{ paddingTop: 0 }} aria-label="Number Memory game">
-        <div className="rb-wrap rb-narrow">
-          <div className="mg-promo">
-            <div>
-              <span className="rb-eyebrow">Brain game · Open to everyone</span>
-              <h2>Play Number Memory</h2>
-              <p>See a number, remember it, tap it back. A 2-minute game for focus and memory you can play with your child right now.</p>
-              <Link className="rb-btn rb-btn-clay" style={{ marginTop: 18 }} to={MEMORY_GAME}>Play the game</Link>
-            </div>
-            <div className="mg-promo-art" aria-hidden="true">4 · 8 · 2</div>
-          </div>
-        </div>
-      </section>
+      <div className="rb-wrap rb-centre" style={{ paddingBottom: 56 }}>
+        <Link className="rb-btn rb-btn-line" to={THINKING_LAB}>Try the Thinking Lab</Link>
+      </div>
 
       <WhyChess>
         <div className="rb-split" style={{ marginTop: 40 }}>

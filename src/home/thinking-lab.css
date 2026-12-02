@@ -1,0 +1,39 @@
+/* Thinking Lab: a full-width cocoa test panel, like a classic brain-test page, in the academy palette. */
+.tl-hero { padding: 40px 0 56px; }
+.tl-test { display: grid; place-items: center; min-height: 440px; }
+.tl-screen { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 640px; }
+.ah-root.rb-page .tl-screen h2 { color: #FFFDF9; font-size: clamp(34px, 5vw, 56px); }
+.tl-screen p { max-width: 480px; margin-top: 14px !important; color: rgba(255, 253, 249, .82); font-size: 18px; line-height: 1.55; }
+.tl-screen .tl-quiet { margin-top: 8px !important; color: rgba(255, 253, 249, .62); font-size: 15.5px; }
+.tl-icon { display: grid; place-items: center; width: 92px; height: 92px; margin-bottom: 22px; border-radius: 28px; background: rgba(255, 214, 107, .14); color: #FFD66B; }
+.ah-root .tl-go { min-width: 180px; margin-top: 30px; }
+.ah-root .tl-go:disabled { opacity: .5; cursor: default; transform: none; }
+.tl-best { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; color: #FFD66B; font-size: 14.5px; font-weight: 700; }
+
+.tl-number { color: #FFFDF9; font-size: clamp(54px, 12vw, 104px); font-weight: 800; letter-spacing: .06em; line-height: 1.1; word-break: break-all; animation: tl-in .35s cubic-bezier(.22, 1, .36, 1); }
+.tl-bar { width: 100%; max-width: 360px; height: 8px; margin-top: 30px; border-radius: 99px; background: rgba(255, 253, 249, .14); overflow: hidden; }
+.tl-bar span { display: block; height: 100%; border-radius: inherit; background: #FFD66B; animation: tl-shrink linear forwards; }
+
+.tl-input { width: 100%; max-width: 420px; margin-top: 26px; padding: 14px 18px; border: 0; border-bottom: 3px solid rgba(255, 253, 249, .35); border-radius: 14px 14px 4px 4px; background: rgba(255, 253, 249, .08); color: #FFFDF9; font: inherit; font-size: clamp(30px, 6vw, 44px); font-weight: 800; letter-spacing: .08em; text-align: center; outline: none; transition: border-color .15s, background .15s; }
+.tl-input:focus { border-bottom-color: #FFD66B; background: rgba(255, 253, 249, .12); }
+
+.tl-compare { display: grid; gap: 18px; margin: 0; }
+.tl-compare dt { color: rgba(255, 253, 249, .62); font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.tl-compare dd { margin: 4px 0 0; color: #FFFDF9; font-size: clamp(32px, 6vw, 48px); font-weight: 800; letter-spacing: .06em; word-break: break-all; }
+.tl-miss { color: #F2A08F; text-decoration: line-through; text-decoration-thickness: 3px; }
+.tl-empty { color: rgba(255, 253, 249, .5); font-size: 20px; letter-spacing: 0; }
+.ah-root.rb-page .tl-screen .tl-level { margin-top: 26px !important; color: #FFD66B; font-size: clamp(30px, 4.6vw, 44px); font-weight: 800; letter-spacing: -.02em; }
+
+.tl-card h3 { color: var(--cocoa); }
+
+@keyframes tl-shrink { from { width: 100%; } to { width: 0; } }
+@keyframes tl-in { from { transform: scale(.9); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .tl-number { animation: none; } }
+
+@media (max-width: 640px) {
+  .tl-hero { padding: 28px 0 40px; }
+  .tl-test { min-height: 380px; }
+  .tl-screen p { font-size: 16.5px; }
+  .tl-icon { width: 76px; height: 76px; border-radius: 22px; }
+  .ah-root .tl-go { width: 100%; max-width: 320px; }
+}
