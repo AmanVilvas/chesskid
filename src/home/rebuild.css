@@ -321,11 +321,11 @@
 
   .rb-band, .rb-coach-band { padding: 44px 0; }
   .rb-watch, .rb-live-hero { padding: 30px 0 44px; }
-  .rb-home-hero { padding: 22px 0 44px; }
+  .rb-home-hero { padding: 10px 0 44px; }
   .rb-about-hero { padding: 40px 0 48px; }
   .ah-root.rb-page h1 { font-size: clamp(34px, 10vw, 46px); }
   .ah-root.rb-page .rb-about-hero h1 { font-size: clamp(36px, 10.4vw, 50px); }
-  .ah-root.rb-page .rb-home-hero h1 { font-size: clamp(30px, 8.4vw, 40px); }
+  .ah-root.rb-page .rb-home-hero h1 { font-size: clamp(28px, 7.6vw, 36px); }
   .ah-root.rb-page h2 { font-size: clamp(27px, 7.4vw, 34px); }
   .rb-eyebrow { margin-bottom: 8px; }
   .rb-lead { margin-top: 12px !important; font-size: 16.5px; line-height: 1.55; }
