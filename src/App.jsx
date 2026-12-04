@@ -67,6 +67,7 @@ export default function App() {
       <Route path="/little-wins" element={<Suspense fallback={<PageFallback />}><LittleWinsPage /></Suspense>} />
       <Route path="/about" element={<Suspense fallback={<PageFallback />}><AboutPage /></Suspense>} />
       <Route path="/thinking-lab" element={<Suspense fallback={<PageFallback />}><ThinkingLabPage /></Suspense>} />
+      <Route path="/thinking-lab/:test" element={<Suspense fallback={<PageFallback />}><ThinkingLabPage /></Suspense>} />
       <Route path="/memory-game" element={<Navigate to="/thinking-lab" replace />} />
       <Route path="/book" element={<Suspense fallback={<PageFallback />}><BookPage /></Suspense>} />
       {[['privacy', '/privacy'], ['terms', '/terms'], ['refund', '/refund-policy']].map(([kind, path]) => (
