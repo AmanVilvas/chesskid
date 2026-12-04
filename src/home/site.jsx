@@ -183,7 +183,7 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
         {strip.split(' · ').map((part, i) => <span key={part}>{i > 0 && <i>·</i>}{part}</span>)}
       </Strip>
       <header className="ah-nav">
-        <Link to="/" className="ah-logo">the thinking academy<span>.</span></Link>
+        <Link to="/" className="ah-logo rb-logo" aria-label="The Thinking Academy, home"><b>the thinking academy<span>.</span></b><small>We teach kids to Think!</small></Link>
         <nav aria-label="Main">
           {NAV.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'is-active' : '')}>{label}</NavLink>)}
         </nav>
@@ -211,9 +211,9 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
 
 /**
  * The lighter header of the redesigned pages. A browsing page gets the menu links; a page with one
- * job (`cta`) shows only Parent login and that button.
+ * job (`cta`) adds that button after the menu. Every page shows the whole menu.
  */
-export function PlainHeader({ links = [], cta, strip, stripTo }) {
+export function PlainHeader({ cta, strip, stripTo }) {
   const { user } = useAuth();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -229,11 +229,9 @@ export function PlainHeader({ links = [], cta, strip, stripTo }) {
       )}
       <header className="rb-head">
         <div className="rb-wrap rb-head-row">
-          <Link to="/" className="ah-logo">the thinking academy<span>.</span></Link>
+          <Link to="/" className="ah-logo rb-logo" aria-label="The Thinking Academy, home"><b>the thinking academy<span>.</span></b><small>We teach kids to Think!</small></Link>
           <div className="rb-head-end">
-            {links.length > 0 && (
-              <nav aria-label="Main">{links.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}</nav>
-            )}
+            <nav aria-label="Main">{NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}</nav>
             {account}
             {cta && (cta.to.startsWith('#')
               ? <a className="rb-btn rb-btn-clay rb-btn-sm" href={cta.to}>{cta.label}</a>
