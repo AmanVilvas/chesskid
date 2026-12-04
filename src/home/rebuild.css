@@ -439,3 +439,8 @@
   .rb-head .rb-menu { display: grid; gap: 0; }
   .ah-root .rb-head .rb-menu a { padding: 0; }
 }
+/* Keep the first home button above the fold on 900px-tall laptops with the two-line headline */
+@media (min-width: 761px) {
+  .rb-home-hero { padding-top: 26px; }
+  .rb-home-hero .rb-way-art { aspect-ratio: 2.45 / 1; }
+}

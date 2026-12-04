@@ -249,6 +249,8 @@ adminRouter.patch('/courses/:courseId', asyncRoute(async (req, res) => {
   if (!id.success || !parsed.success || Object.keys(parsed.data).length === 0) throw new HttpError(400, 'invalid_course', 'Course changes are invalid.');
   await ensureCourseEditor(req.user, id.data);
   if (req.user.role !== 'admin' && parsed.data.published !== undefined) throw new HttpError(403, 'admin_required', 'Only an administrator can publish a course.');
+  // Price decides who pays: an instructor setting it to 0 would open free enrollment to everyone.
+  if (req.user.role !== 'admin' && parsed.data.pricePaise !== undefined) throw new HttpError(403, 'admin_required', 'Only an administrator can change a course price.');
   const { title, slug, description, pricePaise, published } = parsed.data;
   try {
     const result = await pool.query(

@@ -1,14 +1,17 @@
 import { localApiRequest } from './localApi';
 
 // For now the site runs without a server: accounts and progress are kept in browser storage.
-// Set VITE_USE_API=true (for example in a .env.local file) to use the Express API in server/ instead.
+// Set VITE_USE_API=true to use the real API (the Cloudflare Worker in worker/) instead.
 export const USE_SERVER_API = import.meta.env.VITE_USE_API === 'true';
+// Where the API lives, e.g. https://api.thethinkingacademy.com. Empty means this site's own /api/... paths.
+const API_BASE = (import.meta.env.VITE_API_BASE || '').replace(/\/+$/, '');
+const url = (path) => `${API_BASE}${path}`;
 
 let csrfToken = null;
 
 export async function refreshCsrfToken() {
   if (!USE_SERVER_API) return 'local';
-  const response = await fetch('/api/auth/csrf', { credentials: 'include', headers: { Accept: 'application/json' } });
+  const response = await fetch(url('/api/auth/csrf'), { credentials: 'include', headers: { Accept: 'application/json' } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || typeof data.csrfToken !== 'string') throw new Error(data.error?.message || 'Could not connect securely to the academy.');
   csrfToken = data.csrfToken;
@@ -25,7 +28,7 @@ export async function apiRequest(path, options = {}) {
     if (!csrfToken) await refreshCsrfToken();
     headers.set('X-CSRF-Token', csrfToken);
   }
-  let response = await fetch(path, {
+  let response = await fetch(url(path), {
     ...options,
     method,
     headers,
@@ -37,7 +40,7 @@ export async function apiRequest(path, options = {}) {
     if (errorData.error?.code === 'csrf_failed') {
       await refreshCsrfToken();
       headers.set('X-CSRF-Token', csrfToken);
-      response = await fetch(path, { ...options, method, headers, credentials: 'include', body: options.body === undefined || options.body instanceof FormData ? options.body : JSON.stringify(options.body) });
+      response = await fetch(url(path), { ...options, method, headers, credentials: 'include', body: options.body === undefined || options.body instanceof FormData ? options.body : JSON.stringify(options.body) });
     }
   }
   if (response.status === 204) return null;

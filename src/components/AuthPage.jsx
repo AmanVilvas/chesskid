@@ -27,7 +27,9 @@ export function AuthPage({ mode = 'login' }) {
   const navigate = useNavigate();
   const location = useLocation();
   const reduce = useReducedMotion();
-  const from = location.state?.from;
+  // Only return to a page on this site ("/path"), never to "//other-site" or a full URL.
+  const rawFrom = location.state?.from;
+  const from = typeof rawFrom === 'string' && rawFrom.startsWith('/') && !rawFrom.startsWith('//') && !rawFrom.includes('\\') ? rawFrom : null;
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

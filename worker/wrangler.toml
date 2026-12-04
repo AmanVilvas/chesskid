@@ -1,0 +1,29 @@
+name = "thinking-academy-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Serve the API on api.thethinkingacademy.com (the domain's DNS must be on Cloudflare).
+routes = [
+  { pattern = "api.thethinkingacademy.com", custom_domain = true }
+]
+workers_dev = false
+
+[vars]
+# The website addresses allowed to call the API with cookies.
+ALLOWED_ORIGINS = "https://thethinkingacademy.com,https://www.thethinkingacademy.com"
+SESSION_DAYS = "14"
+# Public Razorpay key id (rzp_live_... or rzp_test_...). The secrets are set with `wrangler secret put`.
+RAZORPAY_KEY_ID = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "thinking-academy"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["17 3 * * *"]
+
+[observability]
+enabled = true

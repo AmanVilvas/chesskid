@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development only. Never commit .dev.vars.
+ALLOWED_ORIGINS=http://localhost:5173
+RAZORPAY_KEY_ID=rzp_test_xxxxxxxxxxxx
+RAZORPAY_KEY_SECRET=your_test_key_secret
+RAZORPAY_WEBHOOK_SECRET=your_webhook_secret
+# For npm test: use the local Razorpay stand-in (only honoured with rzp_test_ keys).
+# RAZORPAY_KEY_ID=rzp_test_LocalMock123, RAZORPAY_KEY_SECRET=local-test-key-secret, and:
+# RAZORPAY_API=http://127.0.0.1:8790

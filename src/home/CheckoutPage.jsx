@@ -3,7 +3,8 @@ import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { ArrowRight, Check, CreditCard, Info, Sparkles } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
-import { apiRequest } from '../data/apiClient';
+import { USE_SERVER_API, apiRequest } from '../data/apiClient';
+import { loadRazorpayCheckout } from '../data/razorpay';
 import { COLOURS, FAVS, PARTS, foundingApplies, inr, listPrice, priceFor } from './data';
 import { Faq, Reveal, SitePage, wa } from './site';
 import { WhatsAppIcon } from './WhatsAppIcon';
@@ -75,16 +76,56 @@ export default function CheckoutPage() {
   const saving = list - total;
   const from = `${location.pathname}${location.search}`;
 
+  // Live: the server prices the order, Razorpay takes the payment, the server checks it and unlocks the parts.
+  const payLive = async () => {
+    const order = await apiRequest('/api/payments/order', { method: 'POST', body: { parts: selected, personalised, offer } });
+    await loadRazorpayCheckout();
+    await new Promise((resolve) => {
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        order_id: order.orderId,
+        amount: order.amount,
+        currency: order.currency,
+        name: order.name,
+        description: order.description,
+        prefill: order.prefill,
+        theme: { color: '#B5452F' },
+        modal: { ondismiss: resolve },
+        handler: async (response) => {
+          try {
+            const { purchase } = await apiRequest('/api/payments/verify', {
+              method: 'POST',
+              body: { razorpay_order_id: response.razorpay_order_id, razorpay_payment_id: response.razorpay_payment_id, razorpay_signature: response.razorpay_signature },
+            });
+            setReceipt(purchase);
+            refresh();
+          } catch (verifyError) {
+            setError(verifyError.message || 'We could not confirm the payment. If money left your account, message us and we will sort it out.');
+          }
+          resolve();
+        },
+      });
+      // Razorpay keeps its window open after a failed attempt so the parent can try again.
+      checkout.on('payment.failed', (event) => setError(event.error?.description || 'The payment did not go through. Nothing was charged.'));
+      checkout.open();
+    });
+  };
+
+  // Demo: no money moves, the course unlocks in this browser only.
+  const payDemo = async () => {
+    // A short pause so the demo feels like a real payment.
+    const [{ purchase }] = await Promise.all([apiRequest('/api/payments/demo-pay', { method: 'POST', body: { parts: selected, personalised, offer } }), sleep(1500)]);
+    setReceipt(purchase);
+    refresh();
+  };
+
   const pay = async () => {
     setError('');
     setPaying(true);
     try {
-      // A short pause so the demo feels like a real payment.
-      const [{ purchase }] = await Promise.all([apiRequest('/api/payments/demo-pay', { method: 'POST', body: { parts: selected, personalised, offer } }), sleep(1500)]);
-      setReceipt(purchase);
-      refresh();
+      await (USE_SERVER_API ? payLive() : payDemo());
     } catch (payError) {
-      setError(payError.message || 'The demo payment could not be completed.');
+      setError(payError.message || 'The payment could not be started. Please try again.');
     } finally { setPaying(false); }
   };
   const reset = async () => { await apiRequest('/api/payments/demo-reset', { method: 'POST', body: {} }); setReceipt(null); refresh(); };
@@ -93,20 +134,20 @@ export default function CheckoutPage() {
     <SitePage title="Checkout">
       <div className="co-wrap">
         <Reveal><h1>{receipt ? 'Your course is unlocked.' : 'Unlock the Home Course.'}</h1></Reveal>
-        <div className="co-demo" role="note">
+        {!USE_SERVER_API && <div className="co-demo" role="note">
           <Info size={18} />
           <span><b>Demo mode.</b> No real payment is taken and no card details are asked for. Pressing Pay simulates a successful payment and unlocks the course on your account, so you can see exactly how buying will work.
             {purchases && purchases.length > 0 && <button type="button" onClick={reset}>Reset my demo purchase</button>}</span>
-        </div>
+        </div>}
 
         {receipt ? (
           <div className="co-done">
             <div className="co-done-head">
               <motion.span className="co-tick" initial={{ scale: 0, rotate: -40 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 260, damping: 14 }}><Check size={38} strokeWidth={3.4} /></motion.span>
-              <div><b style={{ fontSize: 22 }}>Payment received (demo)</b><p style={{ color: 'var(--ink-2)', marginTop: 4 }}>Part{receipt.parts.length > 1 ? 's' : ''} {receipt.parts.join(', ')} {receipt.parts.length > 1 ? 'are' : 'is'} now open on your account.</p></div>
+              <div><b style={{ fontSize: 22 }}>Payment received{USE_SERVER_API ? '' : ' (demo)'}</b><p style={{ color: 'var(--ink-2)', marginTop: 4 }}>Part{receipt.parts.length > 1 ? 's' : ''} {receipt.parts.join(', ')} {receipt.parts.length > 1 ? 'are' : 'is'} now open on your account.</p></div>
             </div>
             <div className="co-receipt">
-              <span className="co-stamp">DEMO</span>
+              {!USE_SERVER_API && <span className="co-stamp">DEMO</span>}
               <h3>Receipt</h3>
               <dl>
                 <dt>Reference</dt><dd>{receipt.id}</dd>
@@ -180,11 +221,11 @@ export default function CheckoutPage() {
               )}
               {user && selected.length > 0 && (
                 <button type="button" className="ah-btn ah-btn-clay co-pay" onClick={pay} disabled={paying}>
-                  {paying ? <><span className="co-spin" /> Processing demo payment…</> : <><CreditCard size={18} /> Pay {inr(total)}</>}
+                  {paying ? <><span className="co-spin" /> {USE_SERVER_API ? 'Opening secure payment…' : 'Processing demo payment…'}</> : <><CreditCard size={18} /> Pay {inr(total)}</>}
                 </button>
               )}
               {allOwned && <Link className="ah-btn ah-btn-cream" to="/parents">Open your course</Link>}
-              <p className="co-fine">Demo mode: nothing is charged. In the live version, this step shares a secure payment link.</p>
+              <p className="co-fine">{USE_SERVER_API ? 'Secure payment by Razorpay: UPI, cards, net banking and wallets. We never see your card details.' : 'Demo mode: nothing is charged. In the live version, this step opens Razorpay.'}</p>
             </aside>
           </div>
         )}
