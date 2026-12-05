@@ -147,12 +147,14 @@ export function CtaBand({ title = <>Meet your child’s coach in an <em classNam
 
 /* ---------------------------------------------------------------- header + footer */
 export const THINKING_LAB = '/thinking-lab';
+export const MINI_GAMES = '/mini-games';
 
 export const NAV = [
   [HOME_COURSE, 'Cartoon lessons'],
   ['/programs', 'Live classes'],
   ['/little-wins', 'Little Wins'],
   [THINKING_LAB, 'Thinking Lab'],
+  [MINI_GAMES, 'Mini Games'],
   ['/about', 'About'],
 ];
 
@@ -278,6 +280,7 @@ export function SiteFooter() {
           <Link to="/about#coaches">Our coaches</Link>
           <Link to="/little-wins">Little Wins</Link>
           <Link to={THINKING_LAB}>Thinking Lab</Link>
+          <Link to={MINI_GAMES}>Mini Games</Link>
           <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
         </div>
         <div>

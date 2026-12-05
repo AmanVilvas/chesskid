@@ -18,6 +18,7 @@ const KidsCrewPage = lazy(() => import('./kids/KidsCrewPage'));
 const LittleWinsPage = lazy(() => import('./home/LittleWinsPage'));
 const AboutPage = lazy(() => import('./home/AboutPage'));
 const ThinkingLabPage = lazy(() => import('./home/ThinkingLabPage'));
+const MiniGamesPage = lazy(() => import('./home/MiniGamesPage'));
 const ProgramsPage = lazy(() => import('./home/ProgramsPage'));
 const BookPage = lazy(() => import('./home/BookPage'));
 const HomeCoursePage = lazy(() => import('./home/HomeCoursePage'));
@@ -68,6 +69,8 @@ export default function App() {
       <Route path="/about" element={<Suspense fallback={<PageFallback />}><AboutPage /></Suspense>} />
       <Route path="/thinking-lab" element={<Suspense fallback={<PageFallback />}><ThinkingLabPage /></Suspense>} />
       <Route path="/thinking-lab/:test" element={<Suspense fallback={<PageFallback />}><ThinkingLabPage /></Suspense>} />
+      <Route path="/mini-games" element={<Suspense fallback={<PageFallback />}><MiniGamesPage /></Suspense>} />
+      <Route path="/mini-games/:game" element={<Suspense fallback={<PageFallback />}><MiniGamesPage /></Suspense>} />
       <Route path="/memory-game" element={<Navigate to="/thinking-lab" replace />} />
       <Route path="/book" element={<Suspense fallback={<PageFallback />}><BookPage /></Suspense>} />
       {[['privacy', '/privacy'], ['terms', '/terms'], ['refund', '/refund-policy']].map(([kind, path]) => (
