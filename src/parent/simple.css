@@ -132,3 +132,9 @@
 .sp-logo { display: inline-flex; align-items: center; min-height: 44px; }
 .sp-mode button { min-height: 44px; }
 .sp-mode { padding: 2px; }
+
+/* Header: one big way back to the grown-ups home. */
+.sp-back { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 22px; border-radius: 99px; background: #FFC93C; color: #2B1E18; font: 700 18px 'Fredoka', sans-serif; box-shadow: 0 5px 0 rgba(0, 0, 0, .18); transition: transform .15s; }
+.sp-back:hover { transform: translateY(-2px); }
+.sp-top .sp-logo { margin-right: auto; }
+@media (max-width: 600px) { .sp-top .sp-logo { display: none; } .sp-back { min-height: 48px; padding: 0 16px; font-size: 16px; } }

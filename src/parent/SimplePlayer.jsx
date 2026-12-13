@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, FileText, Gamepad2, Lock, Printer, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, FileText, Gamepad2, Lock, Printer, X } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
 import { apiRequest } from '../data/apiClient';
 import { recordLearningActivity } from '../data/adventureProgress';
@@ -65,7 +65,7 @@ function Modal({ title, onClose, children, wide = false, dark = false }) {
   );
 }
 
-export function SimplePlayer({ initialUnitId = 1, initialLectureId = null, onAdvanced, onBackToOverview }) {
+export function SimplePlayer({ initialUnitId = 1, initialLectureId = null, onAdvanced }) {
   const { user, signOut } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const [lessons, setLessons] = useState({});
@@ -127,14 +127,10 @@ export function SimplePlayer({ initialUnitId = 1, initialLectureId = null, onAdv
   return (
     <div className="sp-root">
       <header className="sp-top">
+        <Link to="/" className="sp-back"><ArrowLeft size={22} /> Grown-ups home</Link>
         <Link to="/" className="sp-logo">the thinking academy<span>.</span></Link>
         <div className="sp-top-end">
-          <div className="sp-mode" role="group" aria-label="Lesson view">
-            <button type="button" className="is-on" aria-pressed="true">Simple</button>
-            <button type="button" aria-pressed="false" onClick={onAdvanced}>Advanced</button>
-          </div>
-          <Link to="/play" className="sp-top-link">Kids view</Link>
-          {onBackToOverview && <button type="button" className="sp-top-link" onClick={onBackToOverview}>Course overview</button>}
+          <button type="button" className="sp-top-link" onClick={onAdvanced}>Advanced view</button>
           {user && <button type="button" className="sp-top-link" onClick={signOut}>Sign out</button>}
         </div>
       </header>
