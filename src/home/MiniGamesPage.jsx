@@ -1,7 +1,7 @@
 // Mini Games: eight little chess games with the academy's characters.
 // /mini-games shows the shelf; /mini-games/:game opens one game.
 import { useEffect, useRef, useState } from 'react';
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, RotateCcw, Star } from 'lucide-react';
 import { CourseChessPiece } from '../components/CourseChessPiece';
 import { Character } from '../kids/Characters';
@@ -58,7 +58,7 @@ function Board({ arcade }) {
   return <div className="mg-board" style={{ '--n': n }} role="group" aria-label="Game board">{squares}</div>;
 }
 
-function WinDialog({ result, onAgain, onClose }) {
+function WinDialog({ result, onAgain, onClose, nextTo }) {
   const again = useRef(null);
   useEffect(() => {
     again.current?.focus();
@@ -78,7 +78,7 @@ function WinDialog({ result, onAgain, onClose }) {
         <p>{result.text}</p>
         <div className="mg-win-actions">
           <button ref={again} type="button" className="rb-btn rb-btn-clay" onClick={onAgain}>Play again</button>
-          <Link className="rb-btn rb-btn-line" to={MINI_GAMES}>All games</Link>
+          {nextTo && <Link className="rb-btn rb-btn-line" to={nextTo} onClick={onClose}>Next game</Link>}
         </div>
       </div>
     </div>
@@ -87,7 +87,6 @@ function WinDialog({ result, onAgain, onClose }) {
 
 function GameView({ arcade, gameKey }) {
   const game = arcade.GAMES[gameKey];
-  const navigate = useNavigate();
   const [result, setResult] = useState(null);
   arcade.onWin = setResult;
   const { status } = arcade.view();
@@ -96,7 +95,7 @@ function GameView({ arcade, gameKey }) {
     <>
       <section className="rb-band rb-paper mg-play">
         <div className="rb-wrap">
-          <button type="button" className="mg-back" onClick={() => navigate(MINI_GAMES)}><ArrowLeft size={17} /> All games</button>
+          <a className="mg-back" href="#more-games"><ArrowLeft size={17} style={{ transform: 'rotate(-90deg)' }} /> All games</a>
           <div className="mg-head">
             <Character id={game.character} size={64} />
             <div><p className="mg-tag">{game.tag}</p><h1>{game.name}</h1></div>
@@ -127,13 +126,16 @@ function GameView({ arcade, gameKey }) {
           </div>
         </div>
       </section>
-      {result && <WinDialog result={result} onClose={close} onAgain={() => { close(); arcade.restart(); }} />}
+      {result && <WinDialog result={result} nextTo={`${MINI_GAMES}/${GAME_KEYS[(GAME_KEYS.indexOf(gameKey) + 1) % GAME_KEYS.length]}`} onClose={close} onAgain={() => { close(); arcade.restart(); }} />}
     </>
   );
 }
 
 export default function MiniGamesPage() {
-  const { game: key } = useParams();
+  // Like a kids' chess site's Play page, /mini-games opens straight onto a board: the first game is
+  // already set up, and the shelf below lets a child switch.
+  const { game: param } = useParams();
+  const key = param || GAME_KEYS[0];
   const [, setTick] = useState(0);
   const ref = useRef(null);
   if (!ref.current) {
@@ -146,11 +148,11 @@ export default function MiniGamesPage() {
   useEffect(() => () => arcade.close(), [arcade]);
   useEffect(() => { if (valid) window.scrollTo(0, 0); }, [key, valid]);
 
-  if (key && !valid) return <Navigate to={MINI_GAMES} replace />;
+  if (param && !valid) return <Navigate to={MINI_GAMES} replace />;
   const game = valid ? arcade.GAMES[key] : null;
 
   return (
-    <SitePage title={game ? `${game.name} · Mini Games` : 'Mini Games'} className="rb-page" plain={{}}>
+    <SitePage title={param && game ? `${game.name} · Mini Games` : 'Play · Mini Games'} className="rb-page" plain={{}}>
       {game ? <GameView key={key} arcade={arcade} gameKey={key} /> : (
         <section className="tl-hero rb-cocoa mg-hero">
           <div className="rb-wrap rb-centre">
@@ -161,9 +163,9 @@ export default function MiniGamesPage() {
         </section>
       )}
 
-      <section className={`rb-band ${game ? 'rb-cream' : 'rb-paper'}`}>
+      <section className={`rb-band ${game ? 'rb-cream' : 'rb-paper'}`} id="more-games">
         <div className="rb-wrap">
-          <h2>{game ? 'More mini games' : 'Choose a game'}</h2>
+          <h2>{param ? 'More mini games' : 'Pick another game'}</h2>
           <Shelf games={arcade.GAMES} current={key} />
         </div>
       </section>

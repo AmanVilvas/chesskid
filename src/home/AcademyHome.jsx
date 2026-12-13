@@ -1,95 +1,161 @@
 import { Link } from 'react-router-dom';
-import { INTRO_VIDEOS, youtubeThumb } from '../courses/lessonVideos';
-import { Stats, WhyChess } from './blocks';
+import { motion, useReducedMotion } from 'motion/react';
+import { Gamepad2, Mountain, Play } from 'lucide-react';
+import { Character } from '../kids/Characters';
+import { INTRO_VIDEOS, UNIT_VIDEOS, youtubeThumb } from '../courses/lessonVideos';
 import { BUNDLE, INTRO, PARTS, PLANS, inr } from './data';
-import { BOOK_SESSION, CHAT, HOME_COURSE, NAV, THINKING_LAB, SitePage, TESTIMONIALS } from './site';
+import { BOOK_SESSION, CHAT, HOME_COURSE, MINI_GAMES, SitePage, TESTIMONIALS } from './site';
 
-const LESSONS = `${HOME_COURSE}#lessons`;
+/*
+ * The home page has two things on it: WATCH and PLAY. Two giant doors fill the first screen, a row
+ * of cartoons and a row of games sit under them, and grown-up details come last, folded away.
+ */
 
-const COMPARE = [
-  ['Who teaches', 'You, guided by short parent videos', 'A FIDE-rated coach, live online'],
-  ['When', 'Any time, at your pace', 'Twice a week, fixed slots'],
-  ['Good for', 'Trying chess at home first', 'Children who learn best with a teacher'],
-  ['Price', `First 5 lessons on us, then ${inr(PARTS[0].std)} for Part 1, or all 30 lessons for ${inr(BUNDLE.std)}`, `${INTRO.fee} Introductory Session, then from ${PLANS.paired.price} a month`],
+const WATCH_LIST = [
+  [INTRO_VIDEOS.welcome.id, 'Meet the crew'],
+  [INTRO_VIDEOS.muddle.id, 'The big muddle'],
+  [UNIT_VIDEOS[1].id, 'Rook goes straight'],
+  [UNIT_VIDEOS[2].id, 'Bishop goes slanty'],
+  [UNIT_VIDEOS[3].id, 'The mighty Queen'],
+  [UNIT_VIDEOS[4].id, 'Keep the King safe'],
+  [UNIT_VIDEOS[5].id, 'Little Pawn marches'],
 ];
 
-export function AcademyHome() {
-  const parent = TESTIMONIALS.find((t) => t.who === 'Parent of a 6-year-old');
+const PLAY_LIST = [
+  ['cookie', 'rook', 'Cookie Feast', '#FF7A59'],
+  ['race', 'knight', 'Kit’s Great Race', '#3FA7F5'],
+  ['pawn', 'pawn', 'Pip’s Big March', '#FFB020'],
+  ['kings', 'king', 'King Kip’s Walk', '#35C27A'],
+  ['queens', 'queen', 'Queenie’s Safe Spots', '#B46CF0'],
+  ['hunt', 'bishop', 'Point Hunt', '#FF5C8A'],
+];
+
+const FLOATERS = ['wN', 'wQ', 'wR', 'wB', 'wK', 'wP'];
+
+function Floaters() {
+  const reduce = useReducedMotion();
   return (
-    <SitePage fullTitle="The Thinking Academy | Chess for kids aged 4 to 6" className="rb-page" plain={{ links: NAV }}>
-      <section className="rb-home-hero">
-        <div className="rb-wrap rb-centre">
-          <span className="rb-eyebrow">Chess for young minds</span>
-          <h1>Raising smart, confident <em>thinkers</em> from ages 4 to 6.</h1>
-          <p className="rb-lead">In a world of instant answers, chess teaches your child to pause, look and decide. Learn with cartoons or with a coach.</p>
+    <div className="tt-floaters" aria-hidden="true">
+      {FLOATERS.map((piece, i) => (
+        <motion.img key={piece} src={`/pieces/chessnut/${piece}.svg`} alt="" className={`tt-floater tt-floater-${i}`}
+          animate={reduce ? undefined : { y: [0, -26, 0], rotate: [0, i % 2 ? 14 : -14, 0] }}
+          transition={{ duration: 3.4 + i * 0.4, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 }} />
+      ))}
+    </div>
+  );
+}
 
-          <div className="rb-ways">
-            <article className="rb-way is-dark">
-              <div className="rb-way-art"><img className="is-cartoon" src={youtubeThumb(INTRO_VIDEOS.welcome.id)} alt="Pogo, Fifi and Bunny from the Magical Chess Forest cartoon" width="1280" height="720" /></div>
-              <span className="rb-eyebrow">Learn with cartoons</span>
-              <h2>Animated Chess Lessons</h2>
-              <p>2-minute cartoon lessons you watch together at home, with a worksheet and a mini-game for each.</p>
-              <ul className="rb-pills"><li>First 5 lessons on us</li><li>Full course from {inr(PARTS[0].std)}</li></ul>
-              <Link className="rb-btn rb-btn-gold rb-btn-wide" to={LESSONS}>Watch the lessons</Link>
-            </article>
-            <article className="rb-way is-light">
-              <div className="rb-way-art"><img className="is-course" src="/academy/course-at-home.webp" alt="A child learning chess on a laptop at home" width="1448" height="1086" /></div>
-              <span className="rb-eyebrow">Learn with a coach</span>
-              <h2>Live online classes</h2>
-              <p>A FIDE-rated coach teaches your child online, one-on-one or in a pair. Eight 30-minute classes a month.</p>
-              <ul className="rb-pills"><li>30-min Introductory Session · {INTRO.fee}</li><li>From {PLANS.paired.price} a month</li></ul>
-              <Link className="rb-btn rb-btn-clay rb-btn-wide" to={BOOK_SESSION}>Book a {INTRO.fee} Introductory Session</Link>
-            </article>
-          </div>
-          <p className="rb-sub rb-after">Both follow the same 30-lesson course. Neither you nor your child needs to know chess.</p>
-        </div>
-      </section>
-
-      <section className="rb-band rb-cocoa" style={{ padding: '40px 0' }} aria-label="The academy in numbers">
-        <div className="rb-wrap">
-          <Stats className="is-spread is-centred" items={[['200+', 'children coached'], ['7+ years', 'teaching little kids'], ['6', 'FIDE-rated coaches'], ['India, US, UK', 'families learn with us']]} />
-        </div>
-      </section>
-
-      <section className="rb-band" id="compare">
-        <div className="rb-wrap rb-narrow">
-          <h2 className="rb-centre">Not sure which one?</h2>
-          <table className="rb-table">
-            <thead><tr><td /><th scope="col">Cartoons</th><th scope="col">Coach</th></tr></thead>
-            <tbody>
-              {COMPARE.map(([label, cartoons, coach]) => (
-                <tr key={label}><th scope="row">{label}</th><td data-label="Cartoons">{cartoons}</td><td data-label="Coach">{coach}</td></tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <div className="rb-wrap rb-centre" style={{ paddingBottom: 56 }}>
-        <Link className="rb-btn rb-btn-line" to={THINKING_LAB}>Try the Thinking Lab</Link>
+function Marquee() {
+  const words = Array.from({ length: 10 }, (_, i) => (i % 2 ? 'PLAY' : 'WATCH'));
+  return (
+    <div className="tt-marquee" aria-hidden="true">
+      <div className="tt-marquee-track">
+        {[...words, ...words].map((w, i) => <span key={i} className={w === 'PLAY' ? 'is-play' : ''}>{w}<i>★</i></span>)}
       </div>
+    </div>
+  );
+}
 
-      <WhyChess>
-        <div className="rb-split" style={{ marginTop: 40 }}>
-          <ul className="rb-stats" style={{ margin: 0 }}>
-            {[['200+', 'children taught'], ['30 lessons', 'one curriculum for ages 4–6'], ['India, US, UK', 'families learning with us']].map(([value, label]) => <li key={label}><b>{value}</b><span>{label}</span></li>)}
-          </ul>
-          <Link className="rb-link" to="/about#coaches">Meet the team and coaches</Link>
-        </div>
-        <figure className="rb-quote">
-          <blockquote>“{parent.quote}”</blockquote>
-          <figcaption>{parent.who} · Live classes</figcaption>
-        </figure>
-      </WhyChess>
+export function AcademyHome() {
+  const reduce = useReducedMotion();
+  const quote = TESTIMONIALS.find((t) => t.who === 'Parent of a 6-year-old');
+  return (
+    <SitePage fullTitle="The Thinking Academy | Watch and play chess, ages 4 to 6" className="rb-page tt-home" plain={{}}>
+      <section className="tt-doors" aria-label="Watch or play">
+        <Link to={HOME_COURSE} className="tt-door tt-door-watch">
+          <span className="tt-door-tv">
+            <img src={youtubeThumb(INTRO_VIDEOS.welcome.id)} alt="" />
+            <motion.span className="tt-door-playbtn" animate={reduce ? undefined : { scale: [1, 1.12, 1] }} transition={{ duration: 1.6, repeat: Infinity }}>
+              <Play size={44} fill="currentColor" />
+            </motion.span>
+          </span>
+          <b className="tt-door-word">Watch</b>
+          <span className="tt-door-line">2-minute chess cartoons</span>
+        </Link>
 
-      <section className="rb-band">
-        <div className="rb-wrap rb-centre">
-          <h2>Ready to start?</h2>
-          <div className="rb-actions">
-            <Link className="rb-btn rb-btn-dark" to={LESSONS}>Watch the lessons</Link>
-            <Link className="rb-btn rb-btn-clay" to={BOOK_SESSION}>Book a {INTRO.fee} Introductory Session</Link>
+        <Link to={MINI_GAMES} className="tt-door tt-door-play">
+          <span className="tt-door-crew">
+            {['rook', 'knight', 'pawn', 'queen'].map((id, i) => (
+              <motion.span key={id} animate={reduce ? undefined : { y: [0, -18, 0] }} transition={{ duration: 1.1 + i * 0.15, repeat: Infinity, ease: 'easeInOut', delay: i * 0.18 }}>
+                <Character id={id} size={92} mood="happy" />
+              </motion.span>
+            ))}
+          </span>
+          <b className="tt-door-word">Play</b>
+          <span className="tt-door-line">Chess games, one tap away</span>
+        </Link>
+        <Floaters />
+      </section>
+      <p className="tt-tagline">Chess for ages 4 to 6 · Free to try · No sign-up</p>
+
+      <Marquee />
+
+      <section className="tt-row tt-row-watch" aria-labelledby="row-watch">
+        <div className="rb-wrap">
+          <div className="tt-row-head">
+            <h2 id="row-watch"><Play size={30} fill="currentColor" /> Watch</h2>
+            <Link to={HOME_COURSE} className="tt-row-all">All cartoons</Link>
           </div>
-          <p style={{ marginTop: 14 }}><a className="rb-link" style={{ color: '#12412C' }} href={CHAT} target="_blank" rel="noreferrer">Still deciding? Ask us on WhatsApp</a></p>
+          <ul className="tt-strip">
+            {WATCH_LIST.map(([id, title], i) => (
+              <li key={id}>
+                <Link to={`${HOME_COURSE}#lessons`} className="tt-ep" style={{ '--tilt': `${i % 2 ? 2 : -2}deg` }}>
+                  <span className="tt-ep-art"><img src={youtubeThumb(id)} alt="" loading="lazy" /><span className="tt-ep-play"><Play size={22} fill="currentColor" /></span></span>
+                  <b>{title}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="tt-row tt-row-play" aria-labelledby="row-play">
+        <div className="rb-wrap">
+          <div className="tt-row-head">
+            <h2 id="row-play"><Gamepad2 size={32} /> Play</h2>
+            <Link to={MINI_GAMES} className="tt-row-all">All games</Link>
+          </div>
+          <ul className="tt-games">
+            <li className="tt-game-big">
+              <Link to="/play" className="tt-game" style={{ '--c': '#2E9E5B', '--tilt': '0deg' }}>
+                <span className="tt-game-art"><Mountain size={64} strokeWidth={2.2} /></span>
+                <b>Crown Mountain</b>
+                <span>A chess adventure, day by day</span>
+              </Link>
+            </li>
+            {PLAY_LIST.map(([key, crew, name, colour], i) => (
+              <li key={key}>
+                <Link to={`${MINI_GAMES}/${key}`} className="tt-game" style={{ '--c': colour, '--tilt': `${i % 2 ? -3 : 3}deg` }}>
+                  <span className="tt-game-art"><Character id={crew} size={78} /></span>
+                  <b>{name}</b>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="tt-grown" aria-labelledby="grown-title">
+        <div className="rb-wrap rb-narrow">
+          <p className="rb-eyebrow">For grown-ups</p>
+          <h2 id="grown-title">Want a real coach too?</h2>
+          <p className="rb-sub">A FIDE-rated coach teaches your child live online, one-on-one or in a pair, following the same 30-lesson course as the cartoons.</p>
+          <div className="rb-actions">
+            <Link className="rb-btn rb-btn-clay" to={BOOK_SESSION}>Book a {INTRO.fee} Introductory Session</Link>
+            <Link className="rb-btn rb-btn-line" to="/programs">See live classes</Link>
+          </div>
+          <details className="tt-prices">
+            <summary>Prices</summary>
+            <ul>
+              <li><b>Cartoons:</b> first 5 lessons free, then {inr(PARTS[0].std)} for Part 1, or all 30 lessons for {inr(BUNDLE.std)}.</li>
+              <li><b>Live coach:</b> {INTRO.fee} Introductory Session, then from {PLANS.paired.price} a month.</li>
+            </ul>
+          </details>
+          <figure className="rb-quote">
+            <blockquote>“{quote.quote}”</blockquote>
+            <figcaption>{quote.who} · Live classes</figcaption>
+          </figure>
+          <p style={{ marginTop: 16 }}><a className="rb-link" href={CHAT} target="_blank" rel="noreferrer">Questions? Ask us on WhatsApp</a></p>
         </div>
       </section>
     </SitePage>

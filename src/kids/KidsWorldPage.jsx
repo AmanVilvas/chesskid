@@ -148,7 +148,7 @@ function WorldCard({ world, entry, onClose, onPick }) {
 
 // ---------- page ----------
 export default function KidsWorldPage() {
-  const { summary, motionTier: tier, sound, voice, refresh, owned, lockedCount } = useKids();
+  const { summary, motionTier: tier, sound, voice, refresh, owned, lockedCount, guest } = useKids();
   const navigate = useNavigate();
   const location = useLocation();
   const columnRef = useRef(null);
@@ -340,7 +340,13 @@ export default function KidsWorldPage() {
           <span className="km-chip km-chip-quest" title="Daily quest: solve 3 puzzles"><Sparkles size={20} strokeWidth={2.6} /> <b>{today}/{DAILY_GOAL}</b></span>
         </div>
 
-        {!owned && lockedCount > 0 && (
+        {guest && (
+          <div className="km-preview-note km-guest-note" role="note">
+            <span><Sparkles size={18} strokeWidth={2.8} /> Playing as a guest. Day 1 and Day 2 are open, and stars are kept on this device.</span>
+            <GrownUpsButton to="/signup" setParent={false} state={{ from: '/play' }} prompt="Answer to create a free parent account and save these stars." className="km-preview-btn">Grown-ups: save progress</GrownUpsButton>
+          </div>
+        )}
+        {!guest && !owned && lockedCount > 0 && (
           <div className="km-preview-note" role="note">
             <span><LockKeyhole size={18} strokeWidth={2.8} /> Day 1 and Day 2 are open to play. The rest of the mountain is in the full course.</span>
             <GrownUpsButton to="/checkout" setParent={false} prompt="Answer to open the course checkout." className="km-preview-btn">Grown-ups: unlock all</GrownUpsButton>

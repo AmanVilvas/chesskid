@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Menu, Play, Plus, X } from 'lucide-react';
+import { ArrowRight, Gamepad2, Menu, Play, Plus, X } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
 import './academy.css';
 import { INTRO, PHONE, wa, HELP } from './data';
@@ -9,6 +9,7 @@ import { WhatsAppIcon } from './WhatsAppIcon';
 import { InstagramIcon, YouTubeIcon } from './SocialIcons';
 import './pages.css';
 import './rebuild.css';
+import './doors.css';
 
 /* ---------------------------------------------------------------- shared content */
 export const CHAT = wa('Hi! I have a question about The Thinking Academy.');
@@ -149,14 +150,45 @@ export function CtaBand({ title = <>Meet your child’s coach in an <em classNam
 export const THINKING_LAB = '/thinking-lab';
 export const MINI_GAMES = '/mini-games';
 
+/**
+ * Two things matter on this site: WATCH a cartoon and PLAY a game. The top bar shows only those two
+ * as big buttons; everything for grown-ups lives behind one "Grown-ups" menu.
+ */
 export const NAV = [
-  [HOME_COURSE, 'Cartoon lessons'],
-  ['/programs', 'Live classes'],
-  ['/little-wins', 'Little Wins'],
-  [THINKING_LAB, 'Thinking Lab'],
-  [MINI_GAMES, 'Mini Games'],
-  ['/about', 'About'],
+  [HOME_COURSE, 'Watch'],
+  [MINI_GAMES, 'Play'],
 ];
+
+export const MENU_GROUPS = [
+  ['Watch', [[HOME_COURSE, 'Cartoon lessons']]],
+  ['Play', [[MINI_GAMES, 'Mini games'], ['/play', 'Crown Mountain adventure'], [THINKING_LAB, 'Thinking Lab']]],
+  ['Grown-ups', [['/programs', 'Live classes with a coach'], ['/book', INTRO.cta], ['/little-wins', 'Little Wins'], ['/about', 'About us']]],
+];
+
+/** The two big doors in the top bar. */
+function BigNav() {
+  return (
+    <nav className="tt-bignav" aria-label="Main">
+      <NavLink to={HOME_COURSE} className="tt-bignav-watch"><Play size={18} fill="currentColor" /> Watch</NavLink>
+      <NavLink to={MINI_GAMES} className="tt-bignav-play"><Gamepad2 size={20} /> Play</NavLink>
+    </nav>
+  );
+}
+
+function GroupedMenu({ user, className, id, onPick, Item = Link }) {
+  return (
+    <nav className={className} id={id} aria-label="Menu" onClick={onPick}>
+      <Link to="/">Home</Link>
+      {MENU_GROUPS.map(([title, links]) => (
+        <div key={title} className="rb-menu-group">
+          <p className="rb-menu-title">{title}</p>
+          {links.map(([to, label]) => <Item key={to + label} to={to}>{label}</Item>)}
+        </div>
+      ))}
+      <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
+    </nav>
+  );
+}
 
 function useScrollOnRoute() {
   const { pathname, hash } = useLocation();
@@ -186,9 +218,7 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
       </Strip>
       <header className="ah-nav">
         <Link to="/" className="ah-logo rb-logo" aria-label="The Thinking Academy, home"><b>the thinking academy<span>.</span></b><small>We teach kids to Think!</small></Link>
-        <nav aria-label="Main">
-          {NAV.map(([to, label]) => <NavLink key={to} to={to} className={({ isActive }) => (isActive ? 'is-active' : '')}>{label}</NavLink>)}
-        </nav>
+        <BigNav />
         <div className="ah-nav-end">
           <Link to={PREVIEW} className="pg-try-pill"><Play size={13} fill="currentColor" /> Try it now</Link>
           <Link to={user ? '/parents' : '/login'} className="ah-signin">{user ? 'My account' : 'Parent Login'}</Link>
@@ -198,13 +228,10 @@ export function SiteHeader({ strip = INTRO.strip, stripTo = '/book' }) {
       </header>
       <AnimatePresence>
         {open && (
-          <motion.nav className="pg-drawer" aria-label="Menu" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
-            <Link to={PREVIEW} className="pg-drawer-try"><Play size={16} fill="currentColor" /> Try it now: preview the course</Link>
-            <Link to="/">Home</Link>
-            {NAV.map(([to, label]) => <Link key={to} to={to}>{label}</Link>)}
-            <Link to="/book">{INTRO.cta}</Link>
-            <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent Login'}</Link>
-          </motion.nav>
+          <motion.div className="pg-drawer" initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
+            <Link to={MINI_GAMES} className="pg-drawer-try"><Play size={16} fill="currentColor" /> Play a game now</Link>
+            <GroupedMenu user={user} className="pg-drawer-menu" />
+          </motion.div>
         )}
       </AnimatePresence>
     </>
@@ -221,7 +248,6 @@ export function PlainHeader({ cta, strip, stripTo }) {
   const [open, setOpen] = useState(false);
   useScrollOnRoute();
   useEffect(() => { setOpen(false); }, [pathname]);
-  const account = <Link to={user ? '/parents' : '/login'} className={cta ? 'rb-head-login' : 'rb-head-pill'}>{user ? 'My account' : 'Parent login'}</Link>;
   return (
     <>
       {strip && (
@@ -232,21 +258,18 @@ export function PlainHeader({ cta, strip, stripTo }) {
       <header className="rb-head">
         <div className="rb-wrap rb-head-row">
           <Link to="/" className="ah-logo rb-logo" aria-label="The Thinking Academy, home"><b>the thinking academy<span>.</span></b><small>We teach kids to Think!</small></Link>
-          <div className="rb-head-end">
-            <nav aria-label="Main">{NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}</nav>
-            {account}
+          <BigNav />
+          <div className="tt-head-end">
             {cta && (cta.to.startsWith('#')
-              ? <a className="rb-btn rb-btn-clay rb-btn-sm" href={cta.to}>{cta.label}</a>
-              : <Link className="rb-btn rb-btn-clay rb-btn-sm" to={cta.to}>{cta.label}</Link>)}
+              ? <a className="rb-btn rb-btn-clay rb-btn-sm tt-head-cta" href={cta.to}>{cta.label}</a>
+              : <Link className="rb-btn rb-btn-clay rb-btn-sm tt-head-cta" to={cta.to}>{cta.label}</Link>)}
+            <button type="button" className="tt-grownups" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="rb-menu">
+              {open ? <X size={20} /> : <Menu size={20} />}<span>Grown-ups</span>
+            </button>
           </div>
-          <button type="button" className="rb-burger" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="rb-menu" aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
         {open && (
-          <nav className="rb-menu" id="rb-menu" aria-label="Menu" onClick={() => setOpen(false)}>
-            <Link to="/">Home</Link>
-            {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
-            <Link to={user ? '/parents' : '/login'}>{user ? 'My account' : 'Parent login'}</Link>
-          </nav>
+          <GroupedMenu user={user} className="rb-menu tt-menu" id="rb-menu" onPick={() => setOpen(false)} Item={NavLink} />
         )}
       </header>
     </>

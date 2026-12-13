@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { LockKeyhole, Mic, MicOff, ShieldCheck, Volume2, VolumeX, X } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
@@ -13,6 +13,7 @@ import { readToggle, writeToggle, SOUND_KEY, VOICE_KEY, voiceSupported, stopSpea
 import { GoldStar } from './KidsBoard';
 import { Pip } from './Pip';
 import { defaultCourse } from '../courses/courseCatalog';
+import { PREVIEW_UNITS } from '../home/data';
 import './kids.css';
 
 // Kids World (Crown Quest) belongs to the Beginner course.
@@ -24,10 +25,13 @@ function FullScreenMessage({ children }) {
   return <div className="kids-root kids-center"><div className="kids-card">{children}</div></div>;
 }
 
-/** Kids World needs a signed-in grown-up with access to the course, checked by the server. */
+/**
+ * Kids World. A child can play the free days as a guest, with no sign-in, the way kids' chess sites
+ * let anyone play first: stars are kept on this device. A signed-in grown-up's access is checked
+ * by the server, and the same device progress carries over when they sign in.
+ */
 export function KidsWorldProvider({ children, motionTier = 'full' }) {
   const { user, loading } = useAuth();
-  const location = useLocation();
   const [access, setAccess] = useState({ status: 'idle', userId: null, error: '', free: false, owned: false });
   const [lessonsById, setLessonsById] = useState({});
   const [version, setVersion] = useState(0);
@@ -70,11 +74,15 @@ export function KidsWorldProvider({ children, motionTier = 'full' }) {
   useEffect(() => { if (!loading && user) loadAccess(); }, [loading, user, loadAccess]);
 
   const value = useMemo(() => {
-    const lockedIds = new Set(kidsWorlds.filter((world) => lessonsById[world.videoLessonId]?.locked).map((world) => world.id));
+    const guest = !user;
+    const lockedIds = new Set(kidsWorlds
+      .filter((world) => (guest ? !PREVIEW_UNITS.includes(world.unit.id) : lessonsById[world.videoLessonId]?.locked))
+      .map((world) => world.id));
     const summary = summarizeWorlds(kidsWorlds, readKidsState(), readPuzzleProgress(), { openAll: true, lockedIds });
     return {
       user,
-      owned: access.owned,
+      guest,
+      owned: Boolean(user) && access.owned,
       lockedCount: lockedIds.size,
       motionTier,
       summary,
@@ -86,29 +94,14 @@ export function KidsWorldProvider({ children, motionTier = 'full' }) {
       setVoice: (on) => { writeToggle(VOICE_KEY, on); if (!on) stopSpeaking(); setVoiceState(on); },
       refresh: () => setVersion((v) => v + 1),
       recordActivity: recordLearningActivity,
-      completeLesson: (lessonId) => apiRequest(`/api/lessons/${encodeURIComponent(lessonId)}/complete`, { method: 'POST', body: { completed: true } })
+      completeLesson: (lessonId) => (guest ? Promise.resolve() : apiRequest(`/api/lessons/${encodeURIComponent(lessonId)}/complete`, { method: 'POST', body: { completed: true } })
         .then(() => setLessonsById((current) => ({ ...current, [lessonId]: { ...current[lessonId], completed: true } })))
-        .catch(() => { /* progress is still saved on this device */ }),
+        .catch(() => { /* progress is still saved on this device */ })),
     };
   }, [user, lessonsById, sound, voice, version, motionTier, access.owned]);
 
   if (loading || (user && (access.userId !== user.id || access.status === 'checking' || access.status === 'idle'))) {
     return <FullScreenMessage><Pip mood="idle" size={96} /><p className="kids-loading">Getting the mountain ready…</p></FullScreenMessage>;
-  }
-
-  if (!user) {
-    return (
-      <FullScreenMessage>
-        <Pip mood="wave" size={110} />
-        <p className="kids-kicker"><ShieldCheck size={16} /> For grown-ups</p>
-        <h1>Sign in to open Crown Mountain</h1>
-        <p>A grown-up signs in first. Then your child can play, and you can switch to the parent view any time.</p>
-        <div className="kids-card-actions">
-          <Link className="kid-btn kid-btn-go kid-btn-xl" to="/login" state={{ from: `${location.pathname}${location.search}` }}>Sign in</Link>
-          <Link className="kid-btn kid-btn-ghost" to="/signup" state={{ from: `${location.pathname}${location.search}` }}>Create a parent account</Link>
-        </div>
-      </FullScreenMessage>
-    );
   }
 
   if (access.status === 'error') {
@@ -141,7 +134,7 @@ export function KidsWorldProvider({ children, motionTier = 'full' }) {
 }
 
 /** A simple grown-up check before leaving the kids area for the parent view. */
-function ParentGate({ onClose, to = '/', setParent = true, prompt = 'Answer to open the parent view.' }) {
+function ParentGate({ onClose, to = '/', setParent = true, prompt = 'Answer to open the parent view.', state }) {
   const { setMode } = useExperienceMode();
   const navigate = useNavigate();
   const [question, setQuestion] = useState(() => makeQuestion());
@@ -164,7 +157,7 @@ function ParentGate({ onClose, to = '/', setParent = true, prompt = 'Answer to o
     if (option === question.answer) {
       stopSpeaking();
       if (setParent) setMode('parent');
-      navigate(to);
+      navigate(to, state ? { state } : undefined);
       return;
     }
     setWrong(true);
@@ -207,14 +200,14 @@ export function ViewToggle() {
 }
 
 /** Any button that leads to the parent view; opens the grown-up check first. */
-export function GrownUpsButton({ className = '', children, to = '/', setParent = true, prompt }) {
+export function GrownUpsButton({ className = '', children, to = '/', setParent = true, prompt, state }) {
   const [gate, setGate] = useState(false);
   return (
     <>
       <button type="button" className={className} onClick={() => setGate(true)}>{children}</button>
       {createPortal(
         <div className="kids-portal">
-          <AnimatePresence>{gate && <ParentGate onClose={() => setGate(false)} to={to} setParent={setParent} prompt={prompt} />}</AnimatePresence>
+          <AnimatePresence>{gate && <ParentGate onClose={() => setGate(false)} to={to} setParent={setParent} prompt={prompt} state={state} />}</AnimatePresence>
         </div>,
         document.body,
       )}
