@@ -99,7 +99,7 @@ export function AcademyHome() {
           <ul className="tt-strip">
             {WATCH_LIST.map(([id, title], i) => (
               <li key={id}>
-                <Link to={`${HOME_COURSE}#lessons`} className="tt-ep" style={{ '--tilt': `${i % 2 ? 2 : -2}deg` }}>
+                <Link to={`${HOME_COURSE}?ep=${i + 1}`} className="tt-ep" style={{ '--tilt': `${i % 2 ? 2 : -2}deg` }}>
                   <span className="tt-ep-art"><img src={youtubeThumb(id)} alt="" loading="lazy" /><span className="tt-ep-play"><Play size={22} fill="currentColor" /></span></span>
                   <b>{title}</b>
                 </Link>

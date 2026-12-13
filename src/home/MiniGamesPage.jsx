@@ -2,33 +2,41 @@
 // /mini-games shows the shelf; /mini-games/:game opens one game.
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, RotateCcw, Star } from 'lucide-react';
+import { Brain, ChevronRight, HelpCircle, Mountain, Play, RotateCcw, Sparkles, Star, Undo2 } from 'lucide-react';
 import { CourseChessPiece } from '../components/CourseChessPiece';
 import { Character } from '../kids/Characters';
 import { GAME_KEYS, createArcade } from './minigames/engine';
 import { HOME_COURSE, MINI_GAMES, SitePage, THINKING_LAB } from './site';
 import './thinking-lab.css';
 import './mini-games.css';
+import './watch.css';
+import './play.css';
 
 const FILES = 'abcdefgh';
 const PIECE_NAMES = { k: 'king', q: 'queen', r: 'rook', b: 'bishop', n: 'knight', p: 'pawn' };
 const pieceLabel = (p) => `${p === p.toUpperCase() ? 'white' : 'black'} ${PIECE_NAMES[p.toLowerCase()]}`;
 
-function Shelf({ games, current }) {
+/** Colour of each crew member, used for the game buttons. */
+const CREW_COLOUR = { rook: '#FF7A59', knight: '#3FA7F5', pawn: '#FFB020', bishop: '#FF5C8A', queen: '#B46CF0', king: '#35C27A' };
+
+/** One row of big round character buttons: one tap switches game. */
+function GamePicker({ games, current }) {
   return (
-    <ul className="mg-shelf">
-      {GAME_KEYS.map((key) => {
-        const g = games[key];
-        return (
-          <li key={key}>
-            <Link to={`${MINI_GAMES}/${key}`} className={key === current ? 'is-on' : ''} aria-current={key === current ? 'page' : undefined}>
-              <span className="mg-shelf-art"><Character id={g.character} size={54} /></span>
-              <span className="mg-shelf-text"><b>{g.name}</b><span>{g.blurb}</span><small>{g.tag}</small></span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
+    <nav className="tp-picker" aria-label="Choose a game">
+      <ul>
+        {GAME_KEYS.map((key) => {
+          const g = games[key];
+          return (
+            <li key={key}>
+              <Link to={`${MINI_GAMES}/${key}`} className={key === current ? 'is-on' : ''} aria-current={key === current ? 'page' : undefined} style={{ '--c': CREW_COLOUR[g.character] }}>
+                <span className="tp-picker-art"><Character id={g.character} size={58} /></span>
+                <b>{g.name}</b>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
 
@@ -77,8 +85,8 @@ function WinDialog({ result, onAgain, onClose, nextTo }) {
         <h2 id="mg-win-title">{result.title}</h2>
         <p>{result.text}</p>
         <div className="mg-win-actions">
-          <button ref={again} type="button" className="rb-btn rb-btn-clay" onClick={onAgain}>Play again</button>
-          {nextTo && <Link className="rb-btn rb-btn-line" to={nextTo} onClick={onClose}>Next game</Link>}
+          <button ref={again} type="button" className="tw-btn tw-btn-play" onClick={onAgain}><RotateCcw size={22} /> Play again</button>
+          {nextTo && <Link className="tw-btn tw-btn-next" to={nextTo} onClick={onClose}>Next game <ChevronRight size={24} /></Link>}
         </div>
       </div>
     </div>
@@ -91,36 +99,39 @@ function GameView({ arcade, gameKey }) {
   arcade.onWin = setResult;
   const { status } = arcade.view();
   const close = () => setResult(null);
+  const colour = CREW_COLOUR[game.character];
   return (
     <>
-      <section className="rb-band rb-paper mg-play">
-        <div className="rb-wrap">
-          <a className="mg-back" href="#more-games"><ArrowLeft size={17} style={{ transform: 'rotate(-90deg)' }} /> All games</a>
-          <div className="mg-head">
-            <Character id={game.character} size={64} />
-            <div><p className="mg-tag">{game.tag}</p><h1>{game.name}</h1></div>
-          </div>
-          <div className="mg-layout">
-            <Board arcade={arcade} />
-            <div className="mg-side">
-              <div className="mg-status" aria-live="polite"><b>{status[0]}</b><span>{status[1]}</span></div>
+      <section className="tp-stage" style={{ '--c': colour }}>
+        <div className="tp-wrap">
+          <GamePicker games={arcade.GAMES} current={gameKey} />
+          <div className="tp-layout">
+            <div className="tp-board">
+              <Board arcade={arcade} />
+            </div>
+            <div className="tp-side">
+              <div className="tp-head">
+                <span className="tp-head-art"><Character id={game.character} size={80} mood="happy" /></span>
+                <div><small>{game.tag}</small><h1>{game.name}</h1></div>
+              </div>
+              <div className="tp-status" aria-live="polite"><b>{status[0]}</b>{status[1] && <span>{status[1]}</span>}</div>
+              <div className="tp-buttons">
+                <button type="button" className="tw-btn tw-btn-play" onClick={() => { close(); arcade.restart(); }}><Sparkles size={22} /> New game</button>
+                <button type="button" className="tw-btn tp-btn-undo" onClick={() => arcade.undo()} disabled={arcade.busy}><Undo2 size={22} /> Undo</button>
+              </div>
               {(game.options || []).map((opt) => (
-                <div key={opt.key} className="mg-opt">
+                <div key={opt.key} className="tp-opt">
                   <p>{opt.label}</p>
-                  <div className="mg-pills">
+                  <div className="tp-pills">
                     {opt.items.map(([value, label]) => (
-                      <button key={value} type="button" className="mg-pill" aria-pressed={arcade.state[opt.key] === value} onClick={() => { close(); arcade.setOption(opt.key, value); }}>{label}</button>
+                      <button key={value} type="button" className="tp-pill" aria-pressed={arcade.state[opt.key] === value} onClick={() => { close(); arcade.setOption(opt.key, value); }}>{label}</button>
                     ))}
                   </div>
                 </div>
               ))}
-              <div className="mg-pills">
-                <button type="button" className="rb-btn rb-btn-clay" onClick={() => { close(); arcade.restart(); }}>New game</button>
-                <button type="button" className="rb-btn rb-btn-line" onClick={() => arcade.undo()} disabled={arcade.busy}><RotateCcw size={16} /> Undo</button>
-              </div>
-              <details className="mg-how" open>
-                <summary>How to play</summary>
-                <ol>{game.how.map((line) => <li key={line}>{line}</li>)}</ol>
+              <details className="tp-how" open>
+                <summary><HelpCircle size={22} /> How to play</summary>
+                <ol>{game.how.map((line, i) => <li key={line}><b>{i + 1}</b>{line}</li>)}</ol>
               </details>
             </div>
           </div>
@@ -152,32 +163,13 @@ export default function MiniGamesPage() {
   const game = valid ? arcade.GAMES[key] : null;
 
   return (
-    <SitePage title={param && game ? `${game.name} · Mini Games` : 'Play · Mini Games'} className="rb-page" plain={{}}>
-      {game ? <GameView key={key} arcade={arcade} gameKey={key} /> : (
-        <section className="tl-hero rb-cocoa mg-hero">
-          <div className="rb-wrap rb-centre">
-            <p className="tl-title">Mini games</p>
-            <h1>Little chess games, big <em>thinking.</em></h1>
-            <p className="mg-lede">Eight board games to play with Pip, Rocco, Bea, Kit, Queenie and King Kip. Pick a game to start. Play alone, with a friend, or against the computer.</p>
-          </div>
-        </section>
-      )}
-
-      <section className={`rb-band ${game ? 'rb-cream' : 'rb-paper'}`} id="more-games">
-        <div className="rb-wrap">
-          <h2>{param ? 'More mini games' : 'Pick another game'}</h2>
-          <Shelf games={arcade.GAMES} current={key} />
-        </div>
-      </section>
-
-      <section className="rb-band">
-        <div className="rb-wrap rb-narrow rb-centre">
-          <h2>Every game comes from a <em>lesson.</em></h2>
-          <p className="rb-sub">Our cartoon lessons teach each piece first, then these games make it stick.</p>
-          <div className="rb-actions" style={{ justifyContent: 'center' }}>
-            <Link className="rb-btn rb-btn-clay" to={`${HOME_COURSE}#lessons`}>Watch the cartoon lessons</Link>
-            <Link className="rb-btn rb-btn-line" to={THINKING_LAB}>Try the Thinking Lab</Link>
-          </div>
+    <SitePage title={param && game ? `${game.name} · Play` : 'Play · Chess games'} className="rb-page tp-page" plain={{}}>
+      <GameView key={key} arcade={arcade} gameKey={key} />
+      <section className="tp-more">
+        <div className="tp-wrap tp-more-row">
+          <Link className="tp-more-card tp-more-watch" to={HOME_COURSE}><Play size={34} fill="currentColor" /><span><b>Learn the moves</b>Watch a 2-minute cartoon</span></Link>
+          <Link className="tp-more-card tp-more-mountain" to="/play"><Mountain size={36} /><span><b>Crown Mountain</b>A chess adventure, day by day</span></Link>
+          <Link className="tp-more-card tp-more-lab" to={THINKING_LAB}><Brain size={36} /><span><b>Thinking Lab</b>Quick brain games</span></Link>
         </div>
       </section>
     </SitePage>
