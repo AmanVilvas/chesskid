@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { ArrowRight, Gamepad2, Menu, Play, Plus, X } from 'lucide-react';
+import { ArrowRight, Gamepad2, GraduationCap, Menu, Play, Plus, X } from 'lucide-react';
 import { useAuth } from '../components/AuthContext';
 import './academy.css';
 import { INTRO, PHONE, wa, HELP } from './data';
@@ -165,12 +165,16 @@ export const MENU_GROUPS = [
   ['Grown-ups', [['/programs', 'Live classes with a coach'], ['/book', INTRO.cta], ['/little-wins', 'Little Wins'], ['/about', 'About us']]],
 ];
 
-/** The two big doors in the top bar. */
+/** Coach Rathish's own site. */
+const COACH_PAGE = 'https://chessvathiyar.vercel.app';
+
+/** The big doors in the top bar. */
 function BigNav() {
   return (
     <nav className="tt-bignav" aria-label="Main">
       <NavLink to={HOME_COURSE} className="tt-bignav-watch"><Play size={18} fill="currentColor" /> Watch</NavLink>
       <NavLink to={MINI_GAMES} className="tt-bignav-play"><Gamepad2 size={20} /> Play</NavLink>
+      <a href={COACH_PAGE} className="tt-bignav-learn"><GraduationCap size={20} /> Learn</a>
     </nav>
   );
 }
