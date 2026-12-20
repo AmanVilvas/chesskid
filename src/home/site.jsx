@@ -165,16 +165,13 @@ export const MENU_GROUPS = [
   ['Grown-ups', [['/programs', 'Live classes with a coach'], ['/book', INTRO.cta], ['/little-wins', 'Little Wins'], ['/about', 'About us']]],
 ];
 
-/** Coach Rathish's own site. */
-const COACH_PAGE = 'https://chessvathiyar.vercel.app';
-
 /** The big doors in the top bar. */
 function BigNav() {
   return (
     <nav className="tt-bignav" aria-label="Main">
       <NavLink to={HOME_COURSE} className="tt-bignav-watch"><Play size={18} fill="currentColor" /> Watch</NavLink>
       <NavLink to={MINI_GAMES} className="tt-bignav-play"><Gamepad2 size={20} /> Play</NavLink>
-      <a href={COACH_PAGE} className="tt-bignav-learn"><GraduationCap size={20} /> Learn</a>
+      <NavLink to="/programs" className="tt-bignav-learn"><GraduationCap size={20} /> Learn</NavLink>
     </nav>
   );
 }
