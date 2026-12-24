@@ -13,7 +13,7 @@
     {
       "source": "/enquiry(\\.html)?",
       "headers": [
-        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'sha256-9k6RijWN/Z5vafQVpfel+9XI5D6zYgAE3swK40jv0qk='; style-src 'unsafe-inline'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
+        { "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'sha256-9k6RijWN/Z5vafQVpfel+9XI5D6zYgAE3swK40jv0qk='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests" },
         { "key": "X-Frame-Options", "value": "DENY" },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
