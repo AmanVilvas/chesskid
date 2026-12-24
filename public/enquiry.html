@@ -5,14 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Chess enquiry</title>
-<meta name="claude:search" content="Chess enquiry form for parents. A short step-by-step form whose questions depend on the child's chess level, ending with a WhatsApp message carrying the answers. Warm cream design with a progress bar.">
 <style>
   body { margin:0; background:#faf7ef; color:#251f1a; }
   #tta-form-v1 { max-width:640px; margin:0 auto; min-height:100svh; }
   #tta-form-v1 button { cursor:pointer; touch-action:manipulation }
   #tta-form-v1 button:focus-visible,#tta-form-v1 a:focus-visible { outline:3px solid var(--pick); outline-offset:3px }
-  #tta-form-v1 .send { box-sizing:border-box; display:block; padding:14px 16px; text-align:center;
-    text-decoration:none; background:var(--ink); color:var(--ivory); font-weight:600; border-radius:26px; }
   @media (prefers-color-scheme:dark) { body {background:#282523;} }
 </style>
 </head>
@@ -60,8 +57,7 @@
 </style>
 <script>
 (function(){
-const PHONE='917448408684'
-// Paste the Google Apps Script web app link here to save answers to the sheet.
+// Current Google Sheets web app. It returns plain text "ok" after writing the row.
 const SHEET_URL='https://script.google.com/macros/s/AKfycbxLT8zTRHGFvEYmtkkPe0nQO24JTHBqrui5y6U71x3-NYMA-EQOxu6pkLybWMGC6fs8/exec'
 const SOURCES={'#cwr':'Chess With Rathish','#vathiyar':'Chess Vathiyar','#tta':'The Thinking Academy'}
 const NEW='New to chess',PLAYS='Already learning or playing',RATED='Rated tournament player'
@@ -88,6 +84,7 @@ const STEPS=[
 const RATINGS=['FIDE','USCF','Other']
 const root=document.getElementById('tta-form-v1'), host=root.querySelector('.stage')
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8)
+let saving=false, saveError=false
 let a={},at='parent',edit=false,id=newId(),error=''
 const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
 const shown=()=>STEPS.filter(s=>!s.show||s.show(a))
@@ -95,11 +92,49 @@ const show=s=>{const v=a[s.key]
  if(v===undefined)return ''
  if(typeof v!=='object')return v
  return Object.entries(v).filter(e=>e[1]).map(e=>e[0]+': '+e[1]).join(', ')||'None'}
-function save(status){
- if(!SHEET_URL||!a.phone)return
+function snapshot(status){
  const row={id,status,source:SOURCES[location.hash]||''}
  STEPS.forEach(s=>row[s.key]=!s.show||s.show(a)?show(s):'')
- fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(row)}).catch(()=>{})
+ return row
+}
+// Serialise writes and collapse pending drafts so a late draft cannot normally
+// replace a completed row. A retry retains the same sheet row ID.
+let writes=Promise.resolve(), revision=0
+function save(status){
+ const row=snapshot(status), token=++revision
+ const job=writes.then(async()=>{
+  if(token!==revision && status==='Partial')return
+  if(!SHEET_URL||!row.phone)throw Error('Missing submission settings')
+  const controller=new AbortController()
+  const timer=setTimeout(()=>controller.abort(),30000)
+  try{
+   const response=await fetch(SHEET_URL,{
+    method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+    body:JSON.stringify(row),credentials:'omit',redirect:'follow',
+    keepalive:true,signal:controller.signal
+   })
+   if(!response.ok||(await response.text()).trim()!=='ok')throw Error('Save not confirmed')
+  }finally{clearTimeout(timer)}
+ })
+ // A draft failure must not block the next save. The final job is checked below.
+ writes=job.catch(()=>{})
+ return job
+}
+async function submitEnquiry(){
+ if(saving||at!=='review')return
+ saving=true
+ saveError=false
+ redraw()
+ try{
+  await save('Completed')
+  at='done'
+  a={}
+ }catch{
+  saveError=true
+ }finally{
+  saving=false
+  redraw()
+ }
 }
 function answer(value){
  const s=STEPS.find(s=>s.key===at)
@@ -114,9 +149,17 @@ function input(f,value){
  return '<label for="f-'+f.id+'">'+f.name+(f.optional?' (optional)':'')+'</label><input id="f-'+f.id+'" data-id="'+f.id+'" type="'+(f.type||'text')+'"'+(f.optional?'':' required')+(f.max&&f.type!=='number'?' maxlength="'+f.max+'"':'')+(f.type==='number'?' inputmode="numeric" min="'+f.min+'" max="'+f.max+'"':'')+(f.pattern?' pattern="'+f.pattern+'"':'')+' value="'+esc(value||'')+'">'
 }
 function render(){
+ if(at==='done'){
+  host.innerHTML='<div role="status"><h2>Thank you! We’ve received your enquiry.</h2><p>Our team will be in touch soon.</p></div>'
+  return
+ }
+ if(saving){
+  host.innerHTML='<div role="status"><h2>Sending your enquiry…</h2><p>Please keep this page open.</p></div>'
+  return
+ }
  const list=shown(), i=list.findIndex(s=>s.key===at), s=list[i]
  const total=a.level?list.length:0
- let view='<div class="sub"><span>'+(s?'Question '+(i+1)+(total?' of '+total:''):at==='review'?'Review':'Last step')+'</span></div><div class="progressLine">'+list.map((v,n)=>'<i class="'+(!s||n<=i?'active':'')+'"></i>').join('')+'</div>'
+ let view='<div class="sub"><span>'+(s?'Question '+(i+1)+(total?' of '+total:''):'Review')+'</span></div><div class="progressLine">'+list.map((v,n)=>'<i class="'+(!s||n<=i?'active':'')+'"></i>').join('')+'</div>'
  if(s){
   view+='<h2>'+s.q+'</h2><p>'+(s.hint||(s.options?'Choose one.':'Type your answer.'))+'</p>'
   if(s.options)view+='<div class="choices">'+s.options.map((o,n)=>'<button type="button" class="answer" aria-pressed="'+(a[s.key]===o)+'" data-answer="'+n+'"><span>'+o+'</span><i aria-hidden="true"></i></button>').join('')+'</div>'
@@ -125,28 +168,27 @@ function render(){
   else{const v=a[s.key]
    view+='<form class="other">'+s.fields(a).map(f=>input(f,typeof v==='object'?v[f.id]:v)).join('')+'<button class="finish" type="submit">Continue</button></form>'}
  }else if(at==='review'){
-  view+='<h2>Check your answers</h2><p>Choose any answer to change it.</p><div>'+list.map(s=>'<button type="button" class="row" data-edit="'+s.key+'"><span><small>'+s.label+'</small>'+esc(show(s))+'</span><b>Edit</b></button>').join('')+'</div><button type="button" class="finish" data-act="finish">Finish</button>'
- }else{
-  const from=SOURCES[location.hash]
-  const lines=['Hello! Here are my chess enquiry answers.',...(from?['Came from — '+from]:[]),...list.map(s=>s.label+' — '+show(s))]
-  view+='<h2>One last step</h2><p>Send your answers to The Thinking Academy on WhatsApp. Tap below, then press Send. We’ll get back to you.</p><a class="send" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'))+'">Open WhatsApp</a>'
+  view+='<h2>Check your answers</h2><p>Choose any answer to change it.</p><div>'+list.map(s=>'<button type="button" class="row" data-edit="'+s.key+'"><span><small>'+s.label+'</small>'+esc(show(s))+'</span><b>Edit</b></button>').join('')+'</div>'
+  if(saveError)view+='<p class="error" role="alert">We couldn’t confirm your enquiry. Your answers are still here. Please check your connection and try again.</p>'
+  view+='<button type="button" class="finish" data-act="finish">'+(saveError?'Try again':'Send enquiry')+'</button>'
  }
  const back=at!=='parent'||edit
  host.innerHTML=view+'<div class="actions">'+(back?'<button type="button" data-act="back">'+(edit?'Cancel edit':'Back')+'</button><button type="button" data-act="reset">Start again</button>':'<small>About a minute</small>')+'</div>'
 }
 function redraw(){error='';render();root.scrollIntoView({block:'start'})}
 root.addEventListener('click',e=>{
- if(e.target.closest('a.send')){save('WhatsApp opened');return}
+ if(saving||at==='done')return
  const b=e.target.closest('button')
  if(!b||b.closest('form'))return
  const v=b.dataset
+ if(v.act==='finish'){submitEnquiry();return}
+ saveError=false
  if(v.answer!==undefined)answer(STEPS.find(s=>s.key===at).options[+v.answer])
  if(v.edit){at=v.edit;edit=true}
  if(v.act==='reset'){a={};at='parent';edit=false;id=newId()}
- if(v.act==='finish'){at='done';save('Completed')}
  if(v.act==='back'){
   if(edit){const gap=shown().find(s=>a[s.key]===undefined);at=gap?gap.key:'review';edit=false}
-  else{const list=shown(),i=list.findIndex(s=>s.key===at);at=at==='done'?'review':list[(i<0?list.length:i)-1].key}
+  else{const list=shown(),i=list.findIndex(s=>s.key===at);at=list[(i<0?list.length:i)-1].key}
  }
  redraw()
 })
@@ -159,6 +201,7 @@ root.addEventListener('change',e=>{
 })
 root.addEventListener('submit',e=>{
  e.preventDefault()
+ if(saving||at==='done'||at==='review')return
  const s=STEPS.find(s=>s.key===at), values={}
  const els=[...e.target.querySelectorAll('[data-id]')].filter(el=>!el.disabled)
  for(const el of els){
