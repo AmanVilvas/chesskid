@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Chess enquiry</title>
+<meta name="claude:search" content="Chess enquiry form for parents. A short step-by-step form whose questions depend on the child's chess level, ending with a WhatsApp message carrying the answers. Warm cream design with a progress bar.">
+<style>
+  body { margin:0; background:#faf7ef; color:#251f1a; }
+  #tta-form-v1 { max-width:640px; margin:0 auto; min-height:100svh; }
+  #tta-form-v1 button { cursor:pointer; touch-action:manipulation }
+  #tta-form-v1 button:focus-visible,#tta-form-v1 a:focus-visible { outline:3px solid var(--pick); outline-offset:3px }
+  #tta-form-v1 .send { box-sizing:border-box; display:block; padding:14px 16px; text-align:center;
+    text-decoration:none; background:var(--ink); color:var(--ivory); font-weight:600; border-radius:26px; }
+  @media (prefers-color-scheme:dark) { body {background:#282523;} }
+</style>
+</head>
+<body>
+<div id="tta-form-v1">
+<div class="mast">Chess enquiry</div>
+<div class="stage" aria-live="polite"></div>
+</div>
+<style>
+#tta-form-v1{color-scheme:light dark;--ivory:light-dark(#faf7ef,#282523);--ink:light-dark(#2b241f,#faf6f1);--soft:light-dark(#655c56,#d4ccc3);--stroke:light-dark(#e2dacf,#514b46);--paper:light-dark(#fff,#342f2a);--brick:light-dark(#a53e2b,#ffac8b);--pick:light-dark(#6841cf,#c8b7ff);--wash:light-dark(#f6f2ff,#403257);font-family:"Avenir Next",system-ui,sans-serif;color:var(--ink);background:var(--ivory);padding:clamp(16px,5%,34px);border-radius:22px;font-size:16px;line-height:1.45}
+#tta-form-v1 *{box-sizing:border-box}
+#tta-form-v1 .mast{font-weight:800;font-size:20px;letter-spacing:-.045em;line-height:1.16}
+#tta-form-v1 .mast b,#tta-form-v1 .mast small{color:var(--brick)}
+#tta-form-v1 small{display:block;color:var(--soft);font-size:13px;font-weight:500;letter-spacing:0}
+#tta-form-v1 .stage{max-width:560px;margin:25px auto 0}
+#tta-form-v1 .sub,#tta-form-v1 .actions{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;font-size:14px;color:var(--soft);font-weight:500}
+#tta-form-v1 .progressLine{display:flex;gap:4px;margin:10px 0 22px}
+#tta-form-v1 .progressLine i{flex:1;height:5px;border-radius:5px;background:var(--stroke)}
+#tta-form-v1 .progressLine .active{background:var(--pick)}
+#tta-form-v1 h2{font-family:inherit;font-size:clamp(23px,4.5vw,31px);letter-spacing:-.035em;font-weight:750;line-height:1.13;margin:0;text-wrap:balance;color:var(--ink)}
+#tta-form-v1 p{font-size:15px;line-height:1.5;margin:9px 0 18px;color:var(--soft)}
+#tta-form-v1 button{font:inherit;white-space:normal;text-align:left;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:10px;background:none;border:none;min-height:44px;padding:0}
+#tta-form-v1 .choices{display:grid;gap:9px}
+#tta-form-v1 .answer{width:100%;padding:12px 16px;background:var(--paper);border:1px solid var(--stroke);border-radius:14px;font-weight:500;min-height:51px}
+#tta-form-v1 .answer i{width:18px;height:18px;border:1.5px solid var(--soft);border-radius:100%;flex-shrink:0}
+#tta-form-v1 .answer[aria-pressed=true]{background:var(--wash);border-color:var(--pick)}
+#tta-form-v1 .answer[aria-pressed=true] i{border:5px solid var(--pick)}
+@media(hover:hover){#tta-form-v1 .answer:hover{background:var(--wash);border-color:var(--pick)}}
+#tta-form-v1 .actions{margin-top:15px}
+#tta-form-v1 .actions button,#tta-form-v1 .row b{color:var(--pick);font-size:14px;font-weight:600}
+#tta-form-v1 .row{border-bottom:1px solid var(--stroke);padding:8px 0;width:100%}
+#tta-form-v1 .finish{width:100%;justify-content:center;background:var(--ink);color:var(--ivory);font-weight:600;padding:12px 16px;margin-top:20px;border-radius:24px}
+#tta-form-v1 .other{margin-top:14px}
+#tta-form-v1 .other label{display:block;margin-top:10px;font-size:14px;margin-bottom:6px;color:var(--soft)}
+#tta-form-v1 .other input{width:100%;font:inherit;padding:12px 16px;border:1px solid var(--pick);border-radius:14px;background:var(--paper);color:var(--ink)}
+#tta-form-v1 .other .finish{margin-top:12px;text-align:center}
+#tta-form-v1 .other label.tick{display:flex;align-items:center;gap:12px;margin:9px 0 0;min-height:51px;padding:12px 16px;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--stroke);border-radius:14px;cursor:pointer}
+#tta-form-v1 .other input[type=checkbox]{width:18px;height:18px;padding:0;margin:0;accent-color:var(--pick);flex-shrink:0}
+#tta-form-v1 .other input[hidden]{display:none}
+#tta-form-v1 .other input:not([type=checkbox]){margin-top:6px}
+</style>
+<style>
+#tta-form-v1 .other input[type=text],#tta-form-v1 .other input[type=tel]{margin-top:0}
+#tta-form-v1 .error{color:var(--brick);margin:8px 0 0}
+</style>
+<script>
+(function(){
+const PHONE='917448408684'
+// Paste the Google Apps Script web app link here to save answers to the sheet.
+const SHEET_URL='https://script.google.com/macros/s/AKfycbxLT8zTRHGFvEYmtkkPe0nQO24JTHBqrui5y6U71x3-NYMA-EQOxu6pkLybWMGC6fs8/exec'
+const SOURCES={'#cwr':'Chess With Rathish','#vathiyar':'Chess Vathiyar','#tta':'The Thinking Academy'}
+const NEW='New to chess',PLAYS='Already learning or playing',RATED='Rated tournament player'
+const plays=a=>a.level===PLAYS, rated=a=>a.level===RATED
+const platforms=a=>a.online==='Both'?['Chess.com','Lichess']:['Chess.com','Lichess'].filter(p=>p===a.online)
+const STEPS=[
+ {key:'parent',label:'Parent name',q:'What is your name?',type:'fields',fields:()=>[{id:'v',name:'Your name',max:60}]},
+ {key:'phone',label:'WhatsApp number',q:'What is your WhatsApp number?',hint:'Include the country code, such as +91. We’ll use it to message you about classes, even if you don’t finish this form.',type:'fields',fields:()=>[{id:'v',name:'WhatsApp number',type:'tel',max:20,pattern:'\\+?[0-9 \\-]{8,18}'}]},
+ {key:'child',label:'Child’s name',q:'What is your child’s name?',type:'fields',fields:()=>[{id:'v',name:'Child’s name',max:60}]},
+ {key:'age',label:'Age',q:'How old is your child?',type:'fields',fields:()=>[{id:'v',name:'Age in years',type:'number',min:2,max:17}]},
+ {key:'level',label:'Level',q:'Where is your child with chess?',options:[NEW,PLAYS,RATED]},
+ {key:'ability',label:'Can do now',show:plays,q:'What can your child do now?',options:['Knows some moves','Plays full games with help','Plays full games alone']},
+ {key:'teacher',label:'Taught by',show:plays,q:'Who has been teaching them?',options:['Family','A coach or class','School','Apps or videos']},
+ {key:'online',label:'Plays online',show:plays,q:'Does your child play online?',options:['Chess.com','Lichess','Both','No']},
+ {key:'usernames',label:'Usernames',show:a=>plays(a)&&platforms(a).length>0,q:'What is their username?',hint:'We use it to see their level and pick the right batch.',type:'fields',fields:a=>platforms(a).map(p=>({id:p,name:p+' username',max:40}))},
+ {key:'ratings',label:'Ratings',show:rated,q:'Which ratings does your child have?',hint:'Tick each one and add the number.',type:'ratings'},
+ {key:'ids',label:'Online usernames',show:rated,q:'Do they play online?',hint:'Optional. Leave blank if not.',type:'fields',fields:()=>['Chess.com','Lichess'].map(p=>({id:p,name:p+' username',max:40,optional:true}))},
+ {key:'place',label:'Country and city',q:'Which country and city do you live in?',hint:'This tells us your time zone.',type:'fields',fields:()=>[{id:'v',name:'Country and city',max:80}]},
+ {key:'days',label:'Days',q:'Which days work?',options:['Weekdays','Weekends','Either']},
+ {key:'time',label:'Time',q:'What time works, roughly?',hint:'In your local time.',options:['Morning','Afternoon','Evening']},
+ {key:'language',label:'Language',q:'Which language should the class be in?',options:['English','Tamil']},
+ {key:'classType',label:'Class type',q:'Group or one-on-one?',options:['Group','One-on-one','Not sure']}
+]
+const RATINGS=['FIDE','USCF','Other']
+const root=document.getElementById('tta-form-v1'), host=root.querySelector('.stage')
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8)
+let a={},at='parent',edit=false,id=newId(),error=''
+const esc=t=>String(t).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';')
+const shown=()=>STEPS.filter(s=>!s.show||s.show(a))
+const show=s=>{const v=a[s.key]
+ if(v===undefined)return ''
+ if(typeof v!=='object')return v
+ return Object.entries(v).filter(e=>e[1]).map(e=>e[0]+': '+e[1]).join(', ')||'None'}
+function save(status){
+ if(!SHEET_URL||!a.phone)return
+ const row={id,status,source:SOURCES[location.hash]||''}
+ STEPS.forEach(s=>row[s.key]=!s.show||s.show(a)?show(s):'')
+ fetch(SHEET_URL,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(row)}).catch(()=>{})
+}
+function answer(value){
+ const s=STEPS.find(s=>s.key===at)
+ if(at==='online'&&a.online!==value)delete a.usernames
+ a[at]=value
+ const list=shown()
+ if(edit){const gap=list.find(s=>a[s.key]===undefined);at=gap?gap.key:'review';if(!gap)edit=false}
+ else{const next=list[list.indexOf(s)+1];at=next?next.key:'review'}
+ save('Partial')
+}
+function input(f,value){
+ return '<label for="f-'+f.id+'">'+f.name+(f.optional?' (optional)':'')+'</label><input id="f-'+f.id+'" data-id="'+f.id+'" type="'+(f.type||'text')+'"'+(f.optional?'':' required')+(f.max&&f.type!=='number'?' maxlength="'+f.max+'"':'')+(f.type==='number'?' inputmode="numeric" min="'+f.min+'" max="'+f.max+'"':'')+(f.pattern?' pattern="'+f.pattern+'"':'')+' value="'+esc(value||'')+'">'
+}
+function render(){
+ const list=shown(), i=list.findIndex(s=>s.key===at), s=list[i]
+ const total=a.level?list.length:0
+ let view='<div class="sub"><span>'+(s?'Question '+(i+1)+(total?' of '+total:''):at==='review'?'Review':'Last step')+'</span></div><div class="progressLine">'+list.map((v,n)=>'<i class="'+(!s||n<=i?'active':'')+'"></i>').join('')+'</div>'
+ if(s){
+  view+='<h2>'+s.q+'</h2><p>'+(s.hint||(s.options?'Choose one.':'Type your answer.'))+'</p>'
+  if(s.options)view+='<div class="choices">'+s.options.map((o,n)=>'<button type="button" class="answer" aria-pressed="'+(a[s.key]===o)+'" data-answer="'+n+'"><span>'+o+'</span><i aria-hidden="true"></i></button>').join('')+'</div>'
+  else if(s.type==='ratings'){const v=a.ratings||{}
+   view+='<form class="other">'+RATINGS.map(r=>{const on=!!v[r],off=on?'':' hidden disabled';return '<label class="tick"><input type="checkbox" data-rating="'+r+'"'+(on?' checked':'')+'>'+r+'</label><input data-id="'+r+'" aria-label="'+r+' rating" required'+off+(r==='Other'?' type="text" maxlength="40" placeholder="Rating name and number"':' type="number" inputmode="numeric" min="100" max="3500" placeholder="'+r+' rating"')+' value="'+esc(v[r]||'')+'">'}).join('')+'<p class="error" role="alert">'+error+'</p><button class="finish" type="submit">Continue</button></form>'}
+  else{const v=a[s.key]
+   view+='<form class="other">'+s.fields(a).map(f=>input(f,typeof v==='object'?v[f.id]:v)).join('')+'<button class="finish" type="submit">Continue</button></form>'}
+ }else if(at==='review'){
+  view+='<h2>Check your answers</h2><p>Choose any answer to change it.</p><div>'+list.map(s=>'<button type="button" class="row" data-edit="'+s.key+'"><span><small>'+s.label+'</small>'+esc(show(s))+'</span><b>Edit</b></button>').join('')+'</div><button type="button" class="finish" data-act="finish">Finish</button>'
+ }else{
+  const from=SOURCES[location.hash]
+  const lines=['Hello! Here are my chess enquiry answers.',...(from?['Came from — '+from]:[]),...list.map(s=>s.label+' — '+show(s))]
+  view+='<h2>One last step</h2><p>Send your answers to The Thinking Academy on WhatsApp. Tap below, then press Send. We’ll get back to you.</p><a class="send" target="_blank" rel="noopener noreferrer" href="https://wa.me/'+PHONE+'?text='+encodeURIComponent(lines.join('\n'))+'">Open WhatsApp</a>'
+ }
+ const back=at!=='parent'||edit
+ host.innerHTML=view+'<div class="actions">'+(back?'<button type="button" data-act="back">'+(edit?'Cancel edit':'Back')+'</button><button type="button" data-act="reset">Start again</button>':'<small>About a minute</small>')+'</div>'
+}
+function redraw(){error='';render();root.scrollIntoView({block:'start'})}
+root.addEventListener('click',e=>{
+ if(e.target.closest('a.send')){save('WhatsApp opened');return}
+ const b=e.target.closest('button')
+ if(!b||b.closest('form'))return
+ const v=b.dataset
+ if(v.answer!==undefined)answer(STEPS.find(s=>s.key===at).options[+v.answer])
+ if(v.edit){at=v.edit;edit=true}
+ if(v.act==='reset'){a={};at='parent';edit=false;id=newId()}
+ if(v.act==='finish'){at='done';save('Completed')}
+ if(v.act==='back'){
+  if(edit){const gap=shown().find(s=>a[s.key]===undefined);at=gap?gap.key:'review';edit=false}
+  else{const list=shown(),i=list.findIndex(s=>s.key===at);at=at==='done'?'review':list[(i<0?list.length:i)-1].key}
+ }
+ redraw()
+})
+root.addEventListener('change',e=>{
+ const r=e.target.dataset.rating
+ if(!r)return
+ const el=host.querySelector('[data-id="'+r+'"]')
+ el.hidden=el.disabled=!e.target.checked
+ if(e.target.checked)el.focus()
+})
+root.addEventListener('submit',e=>{
+ e.preventDefault()
+ const s=STEPS.find(s=>s.key===at), values={}
+ const els=[...e.target.querySelectorAll('[data-id]')].filter(el=>!el.disabled)
+ for(const el of els){
+  el.value=el.value.trim()
+  if(!el.checkValidity()){el.reportValidity();return}
+  values[el.dataset.id]=el.value
+ }
+ if(s.type==='ratings'&&!els.length){error='Tick at least one rating. No rating yet? Go back and choose “Already learning or playing”.';render();return}
+ answer('v' in values?values.v:values)
+ redraw()
+})
+render()
+})()
+</script>
+</body>
+</html>
